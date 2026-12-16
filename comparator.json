@@ -6,10 +6,7 @@
     "R3P11.raw_upper_bound_21",
     "R3P11.raw_lower_bound_20"
   ],
-  "definition_names": [
-    "R3P11.IsEdgeColouring",
-    "R3P11.multicolourRamsey"
-  ],
+  "definition_names": [],
   "permitted_axioms": [
     "propext",
     "Quot.sound",
