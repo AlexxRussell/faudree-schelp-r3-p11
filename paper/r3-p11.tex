@@ -1,0 +1,557 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,graphicx,microtype}
+\usepackage[hidelinks]{hyperref}
+\newsavebox{\MeasureBox}
+\newcommand{\fit}[1]{\sbox{\MeasureBox}{#1}%
+  \ifdim\wd\MeasureBox>\linewidth
+    \resizebox{\linewidth}{!}{\usebox{\MeasureBox}}%
+  \else\usebox{\MeasureBox}\fi}
+\newcommand{\displayfit}[1]{\fit{$\displaystyle #1$}}
+\newcommand{\point}[1]{\par\smallskip\noindent\hangindent=1.5em\hangafter=1\makebox[1.5em][l]{#1}\ignorespaces}
+\title[The three-colour Ramsey number of the eleven-vertex path]{The three-colour Ramsey number of the eleven-vertex path}
+\author{Alexander J. D. Russell}
+\thanks{ORCID: \href{https://orcid.org/0009-0005-1759-4460}{0009-0005-1759-4460}}
+\date{16 December 2026}
+\subjclass[2020]{05C55, 05C38, 05C35}
+\raggedbottom
+\setlength{\emergencystretch}{3em}
+\hypersetup{pdftitle={The three-colour Ramsey number of the eleven-vertex path},pdfauthor={Alexander J. D. Russell},bookmarksnumbered=true}
+\begin{document}
+\begin{abstract}
+We prove that every three-colouring of the edges of $K_{21}$ contains a
+monochromatic path on eleven vertices and exhibit a colouring of $K_{20}$
+with no such path. The upper bound follows by analysing the components of
+a colour with at least seventy edges and finding one of four two-colour
+graphs in its complement. We also give an independent Lean proof and
+supplementary finite certificates.
+\end{abstract}
+\maketitle
+
+\textbf{Theorem.} $R_3(P_{11})=21$.
+
+Here $P_t$ is a simple path on $t$ vertices, with $t-1$ edges, and $C_t$ is a cycle of length $t$. All graphs are finite and simple. Copies are subgraphs, so extra edges among the chosen vertices are allowed. The Ramsey number is the least $N$ for which every colouring of the edges of $K_N$ with three available colours contains a monochromatic $P_{11}$.
+
+For the adjacent ten-vertex problem, Shao, Zhu, Xu and Kosari~\cite{Shao}
+report $R_3(P_{10})=18$. Our argument for eleven vertices is independent of that result.
+
+\section{The colouring on twenty vertices}
+
+Label the vertices by $(h,b,i)\in\{0,1\}^2\times\{1,\ldots,5\}$. Give two distinct vertices colour 0 if their first bits agree. Between the two halves give them colour 1 if their second bits agree and colour 2 otherwise. Colour 0 consists of two copies of $K_{10}$. Each other colour consists of two copies of $K_{5,5}$. Every monochromatic component thus has order ten. Restriction gives avoiding colourings at every smaller order as well.
+
+\section{Reduction of the upper bound}
+
+Suppose a colouring of $K_{21}$ avoids monochromatic $P_{11}$. One colour, called red, has at least $\binom{21}{2}/3=70$ edges. Write $R$ for its spanning graph, including isolated vertices. Every edge of the complement of $R$ has one of the other two colours.
+
+We will find one of the following four graphs in this complement. Each forces a monochromatic $P_{11}$ in two colours.
+\[
+\displayfit{K_{15},\qquad K_{10,11},\qquad K_{9,12},\qquad
+K_{8,13}\ \text{with a clique on seven vertices of its larger side}.}
+\]
+The last graph has all 104 cross edges and 21 additional edges. Section 3 proves the two-colour assertions. Section 4 bounds the edge counts of connected red components and finds independent sets in the dense cases. Section 5 enumerates the possible component orders, and Section 6 combines the results.
+
+\section{Four two-colour hosts}
+
+In this section the colours are blue and green.
+
+\subsection{The complete graph}
+
+\textbf{Lemma 1.} Every two-colouring of $K_{15}$ contains a monochromatic $P_{11}$.
+
+\textbf{Proof.} Choose a longest path among paths of either colour. Say it is blue, with vertices $v_1,\ldots,v_m$ in order. Assume $2\le m\le10$. Both ends send only green edges to the set $W$ of the other $15-m\ge5$ vertices.
+
+Group the internal vertices into $r=\lfloor(m-2)/2\rfloor$ disjoint consecutive pairs, leaving at most one vertex over. For each pair, every vertex of $W$ has a green edge to at least one member, since otherwise it could be inserted into the blue path. Thus among any three vertices of $W$, two have a common green neighbour in the pair.
+
+Put $U=v_1$ and $V=v_m$. In each row below each $w$ denotes a different vertex of $W$, and $X,Y,Z,T$ denote representatives of different pairs.
+
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\fit{\begin{tabular}{@{}lrr@{}}\toprule
+$r$ & Green path & Order \\ \midrule
+0 & $U\,w\,V\,w$ & 4 \\
+1 & $X\,w\,U\,w\,V\,w$ & 6 \\
+2 & $X\,w\,Y\,w\,U\,w\,V\,w$ & 8 \\
+3 & $X\,w\,Y\,w\,U\,w\,Z\,w\,V\,w$ & 10 \\
+4 & $X\,w\,Y\,w\,U\,w\,Z\,w\,V\,w\,T$ & 11 \\
+\bottomrule\end{tabular}}
+\end{center}
+
+Fill the two positions flanking $Y$, then those flanking $Z$, whenever present. Each time at least three unused vertices of $W$ remain, so the common-neighbour observation applies. Fill the remaining $w$ positions arbitrarily and choose $X,T$ when present to fit their single neighbours. Each order exceeds $m$, a contradiction. $\square$
+
+\subsection{Joining five rows}
+
+Call the two sides of a complete bipartite graph rows and columns. In one colour a row is represented by its set of neighbours among the columns. A sequence of distinct rows can be joined if one can place a different column between each successive pair, belonging to both sets. We call these columns connectors.
+
+\textbf{Lemma 2.} Let five rows have neighbourhoods in a set of $b$ columns. Assume their intersection graph, joining rows whose neighbourhoods intersect, is connected. Suppose either
+
+\point{1.}$b=11$ or $12$, and every row has at least six neighbours, or
+\point{2.}$b=13$, four rows have at least $h$ neighbours each, and the fifth has at least $d$, where $h\ge7$, $2\le d\le h$ and $h+d\ge13$.
+
+Then the five rows can be joined and extended by a column at each end to give a path of order eleven.
+
+\textbf{Proof.} Take a longest joined sequence of $k$ rows. Connectivity gives $k\ge2$. Suppose $k\le4$. Let $D$ be its $k-1$ connectors, let $E,F$ be the neighbourhoods of its ends, and let $L$ be the neighbourhood of any unused row. Both $E\setminus D$ and $F\setminus D$ avoid $L$, by maximality.
+
+They are also disjoint from one another. Otherwise a fresh connector closes the sequence into an alternating cycle, including when $k=2$. By connectivity some unused row shares a column with a row on the cycle. If that column is on the cycle, start at the unused row, enter at that column and follow the cycle through all $k$ rows. If it is off the cycle, enter through it at the row sharing it and follow the cycle through the other rows. Both give a longer joined sequence. Consequently
+\[
+\displayfit{b\ \ge\ |E\setminus D|+|F\setminus D|+|L|
+ \ \ge\ |E|+|F|+|L|-2(k-1).}
+\]
+In case 2 the last quantity is at least $2h+d-6\ge14$. In case 1 it is at least 12, leaving only $b=12$, $k=4$ and equality throughout.
+
+Write the sequence in this equality case as $A\,1\,B\,2\,C\,3\,D'$, naming the connectors by numbers, and let $T$ be the unused row. The rows $A,D'$ each contain all three connectors and have three further neighbours apiece. Those two triples and the six neighbours of $T$ partition the columns. Thus $T$ too contains $1,2,3$. Choose a neighbour $z$ of $B$ outside these three. According as $z$ belongs to the neighbourhood of $A,D'$ or $T$, use respectively
+\[
+\displayfit{T\,1\,A\,z\,B\,2\,C\,3\,D',\qquad
+ T\,2\,A\,1\,B\,z\,D'\,3\,C,\qquad
+ A\,1\,B\,z\,T\,2\,C\,3\,D'.}
+\]
+Each sequence joins all five rows, a contradiction.
+
+It remains to choose the end columns. Any end row of size at least six has at least two choices outside the four connectors. If the exceptional row of case 2 is an end and has a free neighbour, choose its column first. If it has none, orient the sequence as $A_1,c_1,A_2,\ldots,c_4,A_5$ with $A_1$ exceptional. It sees some $c_j$ with $2\le j\le4$ since it has at least two neighbours. Reverse the prefix through $A_j$, then go from $A_1$ via $c_j$ to $A_{j+1}$ and continue as before. Both ends now have at least six neighbours. In all cases two distinct end columns are available. $\square$
+
+\subsection{The two complete bipartite graphs}
+
+\textbf{Lemma 3.} Every two-colouring of either $K_{10,11}$ or $K_{9,12}$ contains a monochromatic $P_{11}$.
+
+\textbf{Proof.} Use the smaller side for rows. With eleven columns, each row has a colour of degree at least six, so five rows have the same such colour. Every two of their neighbourhoods intersect. Apply Lemma 2.
+
+With twelve columns suppose first that a row has strict blue majority, interchanging colours if needed. If five or more rows have blue degree at least six, take five including that row. Its blue neighbourhood meets all four others. Otherwise at least five rows have strict green majority. In either case Lemma 2 applies.
+
+In the remaining case all nine blue neighbourhoods have size six. If their intersection graph is connected, grow a connected set of five rows by adding adjacent rows one at a time. If it is disconnected, pick two rows from different components. Their sets are complementary, and every row is disjoint from at least one of them. Hence each set is one of these two, and five rows have the same set. Again Lemma 2 applies. $\square$
+
+\subsection{The extra clique}
+
+\textbf{Lemma 4.} Let $A,B$ be disjoint vertex sets of orders eight and thirteen. Colour all edges between them and all edges of a clique on $Q\subset B$ of order seven. There is a monochromatic $P_{11}$.
+
+\textbf{Proof.} Suppose otherwise. Each row in $A$ has a majority colour on the cross edges, occurring at least seven times. Five rows with the same majority colour would satisfy Lemma 2 with $h=d=7$, since their sets intersect pairwise. Thus each colour has four majority rows.
+
+Let $d$ be the largest minority degree of a row. First let $d\ge2$. Choose a row with $d$ blue neighbours and green majority, swapping colours if necessary. Write $S$ for these blue neighbours and $h=13-d\ge7$. The four blue-majority rows each have at least $h$ blue neighbours and their blue sets intersect pairwise. If any meets $S$, Lemma 2 applies. Hence all four blue sets are precisely $B\setminus S$. Each of these rows now has minority degree $d$ in green, with green set $S$. Repeating the argument in green shows that all four green-majority rows have green set $B\setminus S$.
+
+If $Q$ meets both $S$ and $B\setminus S$, choose an edge $uv$ of the clique with $u\in S$, $v\in B\setminus S$. In its colour, the cross edges give a $K_{4,|S|}$ at $u$ and a disjoint $K_{4,h}$ at $v$. Start with a row adjacent to $u$, follow $uv$, and continue from $v$ through four alternating row-column pairs in the second graph. This gives eleven vertices. Otherwise $Q\subseteq B\setminus S$ since $|S|\le6$. The clique has a monochromatic path on three vertices, by considering the six edges at one vertex. In that colour extend its last vertex by four alternating row-column pairs, using the other four vertices of $Q$ as columns.
+
+Finally suppose $d\le1$. Choose a monochromatic three-vertex path in $Q$, say blue. At most one column has no blue neighbour among the four blue-majority rows, since even a single such row misses at most one column. Orient the path so that its last vertex sees one of those rows in blue. Put that row first, followed in any order by the other three blue-majority rows. Between successive rows choose fresh common blue neighbours outside the initial triple. Each pair has at least eleven common blue neighbours, so all three choices are possible. Finish at a fresh blue neighbour of the last row, giving $3+4+3+1=11$ vertices. $\square$
+
+\textbf{Boundary examples.} On $K_{10,10}$ split each side into two groups of five and colour by agreement of group labels. Each colour consists of two copies of $K_{5,5}$. On plain $K_{8,13}$ colour all edges from four rows blue and all edges from the other four green. A monochromatic path uses at most four rows and five columns.
+
+Even an added clique of order six can be avoided. Divide the rows into groups of four and the columns into groups of six and seven, with the six forming the clique. Colour corresponding rectangles blue and the others green. Make the clique blue. The blue component containing it has just ten vertices, and every other nontrivial component in either colour is complete bipartite with a side of order four.
+
+\section{Connected graphs without the path}
+
+For a graph $G$, write $e(G)$ for its edge count and $\alpha(G)$ for its independence number. Let $g(s)$ be the maximum of $e(G)$ over connected $P_{11}$-free graphs of order $s$. Denote by $I_t$ an edgeless graph of order $t$, by $\sqcup$ disjoint union, and by $\vee$ the join, adding all edges between the two graphs.
+
+\textbf{Proposition 5.} For all positive $s$,
+\[
+\displayfit{g(s)=
+\begin{cases}
+\binom{s}{2} & s\le10,\\
+\max\{s+27,4s-9\} & s\ge11.
+\end{cases}}
+\]
+For $s\le10$ the unique extremizer is $K_s$. For $s\ge11$ the extremizers, up to isomorphism, are the following graphs whenever their respective terms attain the maximum.
+
+\point{$\bullet$}$L_s$ is a $K_9$ with $s-9$ leaves at a single vertex. It has $s+27$ edges.
+\point{$\bullet$}$J_s=K_4\vee(K_2\sqcup I_{s-6})$ has $4s-9$ edges.
+
+In particular both occur at $s=12$.
+
+\textbf{Proposition 6.} Every connected $P_{11}$-free graph $G$ satisfies the following implications.
+
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\fit{\begin{tabular}{@{}lrr@{}}\toprule
+Order $s$ & Hypothesis & Conclusion \\ \midrule
+13 & $e(G)\ge42$ & $\alpha(G)\ge8$ \\
+20 & $e(G)\ge70$ & $\alpha(G)\ge15$ \\
+21 & $e(G)\ge70$ & $\alpha(G)\ge15$ \\
+\bottomrule\end{tabular}}
+\end{center}
+
+The first two conclusions have one vertex to spare for the Ramsey argument.
+
+The complete graphs in Proposition 5 are immediate. A path in $L_s$ using two leaves has just three vertices, and one using at most one leaf has order at most ten. In $J_s$ a path using $k\le4$ vertices of the $K_4$ has at most $k+1$ nonempty runs outside it. At most one run can have two vertices and none can have more. Its order is at most $2k+2\le10$. This proves attainability.
+
+For the upper bounds let $G$ be connected, $P_{11}$-free and of order $s\ge11$. Its circumference, the maximum cycle length or zero for a forest, is at most nine. Indeed, a cycle of length at least eleven contains the path. A ten-cycle has an edge leaving its vertex set by connectivity and $s>10$. That edge followed by nine edges around the cycle gives the path. A component of order ten need have no such edge.
+
+\subsection{Circumference at most seven}
+
+\textbf{Lemma 7.} A connected graph of order $s$ and circumference at most seven has at most $7(s-1)/2$ edges. Equality for $s\ge2$ occurs exactly for graphs made from copies of $K_7$ by successive identifications at a single vertex, with no other overlap or added edges. For $s\ge8$ equality forces a $P_{11}$.
+
+\textbf{Proof.} We first show that for $s\ge8$ a graph under these hypotheses with no cut vertex has a vertex of degree at most three. Suppose its minimum degree is at least four. It contains a cycle, since all neighbours of the end of a longest path are on that path. Take a longest cycle $C$ of length $c\le7$ and a component $H$ off $C$. A vertex off $C$ has no two consecutive neighbours on $C$, by insertion, so it has at most three neighbours there. Thus $H$ has at least two vertices.
+
+At least two vertices of $C$ and at least two of $H$ are incident with the edges between them, or a single vertex separates the rest of $H$ from the rest of $C$. There are therefore edges $ax,by$ with $a\ne b$ in $C$ and $x\ne y$ in $H$. Indeed, if no two edges were disjoint, take two sharing an end. Any edge meeting both must contain that same end, since the other two ends are on the same side.
+
+Every path through $H$ between distinct vertices of $C$, with all internal vertices in $H$, has at most $\lfloor c/2\rfloor\le3$ edges. A longer one together with the longer arc of $C$ would beat $C$. Hence every $x$–$y$ path in $H$ has just one edge. The edge $xy$ is a bridge in $H$.
+
+If both sides of this bridge contain more than one vertex, the side of $x$ contains a vertex $z\ne x$ adjacent to $C$, since $x$ is no cut vertex of the full graph. Every such neighbour on $C$ must be $b$, by the path from $z$ through $x$ to $y$ and out to $b$. Likewise the side of $y$ has a vertex $w\ne y$ adjacent to $a$. This gives a path from $b$ through $z,x,y,w$ to $a$, too long. Thus one side, say that of $y$, is a singleton. Then $y$ has at least three neighbours on $C$. Each other than $a$ must have cyclic distance at least three from $a$, by the path through $x,y$. For $c\le7$ there are at most two such positions, consecutive if there are two. This contradicts nonconsecutiveness.
+
+Now induct on $s$. For $s\le7$ use $\binom{s}{2}\le7(s-1)/2$. At a cut vertex split into two smaller connected graphs sharing only that vertex, taking one component after deletion on one side and the rest on the other. Edge counts add and the quantities ``order minus one'' add. Without a cut vertex and with $s\ge8$, delete the vertex of degree at most three just found. The graph stays connected, and induction gives a strict inequality since $3<7/2$.
+
+Equality thus requires the stated construction, which conversely preserves the circumference bound and equality since a cycle cannot cross a one-vertex separation. In a nontrivial gluing of equality graphs, each side contains a $K_7$ through the common vertex, giving a path of order thirteen through the two cliques. $\square$
+
+For $s\ge11$ the bound $7(s-1)/2$ is strictly below $\max\{s+27,4s-9\}$. At $s=13,20,21$ it gives respectively $42,66.5,70$, with equality excluded by the path hypothesis.
+
+\subsection{Two observations about a longest cycle}
+
+Let $C$ be a longest cycle of length $c=8$ or $9$. Set $H=G[V(C)]$, $X=V(G)\setminus V(C)$ and $r=s-c$. Orient $C$ and denote the successor and predecessor of $a$ by $a^+$ and $a^-$. For $x\in X$ write $N_C(x)$ for its neighbours on $C$, and let $d=\max_{x\in X}|N_C(x)|$. Connectivity gives $d\ge1$ and nonconsecutiveness gives $d\le4$.
+
+Both the successor set and the predecessor set of $N_C(x)$ are independent. Indeed, for distinct neighbours $a,b$, an edge $a^+b^+$ would give a longer cycle. Go from $x$ to $a$, backwards around $C$ to $b^+$, across to $a^+$, forwards to $b$ and back to $x$. Reverse orientation for the predecessor set. In particular, if $d\ge2$, at least two edges of $H$ are missing from the complete graph on $V(C)$. The two forbidden pairs from $a,b$ are distinct, since shifting by two cannot preserve a two-element subset of an eight- or nine-cycle.
+
+\subsection{A longest cycle of length nine}
+
+An edge from $C$ to $x\in X$ cannot be followed by an edge in $X$. Otherwise the two exterior vertices and all nine cycle vertices give the forbidden path. As each component of $G[X]$ meets $C$ by an edge, $X$ is independent. Also, if $xa$ is an attachment edge, no other exterior vertex can meet $a^+$ or $a^-$, since the spanning arc from $a$ to either of those vertices could be extended at both ends. The same exclusion for $x$ follows by insertion. In particular
+\[
+\displayfit{\alpha(G)\ge r+d}
+\]
+by adjoining to $X$ the successors of the neighbours of a vertex attaining $d$.
+
+When $d=4$, the gaps between successive neighbours of a vertex attaining $d$ sum to nine and are all at least two. They are therefore $2,2,2,3$ in some cyclic order. Label $C$ cyclically by $0,\ldots,8$ so that the four neighbours are $A=\{0,2,4,6\}$. The independent successor and predecessor sets are $\{1,3,5,7\}$ and $\{8,1,3,5\}$. On their union the only possible edge is $\{7,8\}$, and no exterior vertex meets this union. Thus $G$ is a spanning subgraph of $J_s$, with the four distinguished vertices $A$.
+
+We need a short density observation for smaller $d$. If a graph on nine vertices lacks at most five edges, it has a spanning path between any two prescribed distinct vertices $a,b$. The same holds if it lacks six edges including all three pairs of a triple.
+
+To prove this, add a tenth vertex joined only to $a,b$. It suffices to make a spanning cycle. In a graph on ten vertices, adding a missing edge $uv$ with degree sum at least ten preserves the existence of a spanning cycle in both directions. If a new spanning cycle uses $uv$, deleting it leaves a path $u=p_1,\ldots,p_{10}=v$. Among the nine indices $1\le i\le9$, some $i$ has both $up_{i+1}$ and $vp_i$ in the old graph, since the two index sets have sizes summing to at least ten. Travelling from $p_1$ to $p_i$ and then from $p_{10}$ back to $p_{i+1}$ closes the desired cycle.
+
+With at most five missing pairs on the original nine vertices, any missing pair has degree sum at least $16-(5+1)=10$, counting its own absence twice. With six missing pairs as specified, a fourth missing pair outside the three pairs of the triple meets at most one vertex of the triple. Hence it is disjoint from some missing pair. At most five missing pairs affect its ends, so add it first. Complete the nine vertices by these additions. A spanning cycle through the tenth vertex now exists, proving the observation.
+
+For $d\ge2$, choose distinct $x,y\in X$ with distinct neighbours $a,b$ on $C$. This is possible since $r\ge2$, every exterior vertex meets $C$, and one has at least two choices. A spanning $a$–$b$ path in $H$ would extend to $P_{11}$. Hence $e(H)\le30$, and for $d=3$ even $e(H)\le29$ by the missing triangle on the successors. We obtain
+
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\fit{\begin{tabular}{@{}lr@{}}\toprule
+$d$ & Bound on $e(G)$ \\ \midrule
+1 & $36+r=s+27$ \\
+2 & $30+2r=2s+12$ \\
+3 & $29+3r=3s+2$ \\
+4 & $4s-9$ \\
+\bottomrule\end{tabular}}
+\end{center}
+
+In the first row equality requires a complete $H$ and all attachments at one vertex, since two distinct attachment sites in a clique would give the spanning path just excluded. The two middle rows are strictly below the proposed maximum for all $s\ge11$. At the three thresholds of Proposition 6 only $d=4$ is possible, giving $\alpha(G)\ge s-5$.
+
+\subsection{A longest cycle of length eight}
+
+A vertex $x\in X$ meeting $C$ cannot start a path of two edges in $G[X]$. Such a path could be prefixed by all eight cycle vertices. Hence its component in $G[X]$ is a star centred at $x$, possibly a singleton. If it has at least two leaves, no leaf can meet $C$, by the same argument starting at that leaf. An isolated edge may attach at both ends.
+
+For each component $D$ of $G[X]$, let $q=|V(D)|$ and let $f(D)$ count all its internal edges and all its edges to $C$. Thus
+\[
+\displayfit{e(G)=e(H)+\sum_D f(D).}
+\]
+With only one attaching vertex, $f(D)\le q-1+d$. For an edge $xy$ with both ends attaching, distinct neighbours $a$ of $x$ and $b$ of $y$ on $C$ must have cyclic distance at least three. Otherwise the path $axyb$ and the longer arc give a longer cycle. For fixed $b$ the possible neighbours of $x$ are $b,b+3,b+4,b+5$ modulo eight, with no consecutive positions. Three neighbours would have to be $b,b+3,b+5$. This triple determines $b$ uniquely, as its only member with a gap of three on each side. Thus if one end has three neighbours the other has just one, and neither can have four. In every case with both ends attaching, $f(D)\le1+4=5$.
+
+If $d=1$, we have $f(D)\le3q/2$ even for an edge with both ends attaching. If $2\le d\le3$, we have $f(D)\le3q$ and at least two missing pairs on $C$. The respective bounds are
+\[
+\displayfit{e(G)\le28+3r/2,\qquad e(G)\le26+3r=3s+2.}
+\]
+Both are strictly below the claimed maximum and below all three thresholds in Proposition 6 at the respective orders.
+
+Let $d=4$. Label the cycle modulo eight so that some $x\in X$ has the four even vertices as its neighbours. The odd vertices form an independent set $B$ by Section 4.2, so $e(H)\le22$. A vertex $y\in X$ meeting $B$ has \textbf{only one} neighbour on $C$. To see this, rotate so that it meets 1. The positions 0 and 2 are excluded by insertion. Up to reflection fixing 1, a further neighbour could be 3, 4 or 5. The respective longer cycles would be
+\[
+\displayfit{\begin{array}{l}
+1,y,3,2,x,4,5,6,7,0,1,\\
+1,y,4,5,6,7,0,x,2,1,\\
+1,y,5,4,3,2,x,6,7,0,1.
+\end{array}}
+\]
+
+The deficit $4q-f(D)$ is nonnegative for every $D$. It is at least three for a component of order two, at least $3(q-1)$ for $q\ge3$, and at least three for a singleton meeting $B$. Consequently
+\[
+\displayfit{e(G)\le22+4r=4s-10,\qquad
+ (4s-10)-e(G)=(22-e(H))+\sum_D(4q-f(D)).}
+\]
+At the thresholds of Proposition 6 the left side is at most $0,0,4$ respectively. Thus at most one exceptional component occurs, either a single edge or a singleton meeting $B$. No larger star occurs. In the absence of exceptions, $X\cup B$ is independent. Otherwise discard the exceptional singleton, or discard one end of the exceptional edge. The remaining $r-1$ exterior vertices are independent and together meet at most one vertex of $B$, by the restriction just proved. This gives at least $(r-1)+3=s-6$ independent vertices. For $s=13,20$ there is no exception and we obtain $s-4$.
+
+\subsection{Consequences}
+
+The bounds prove Propositions 5 and 6. Indeed, equality in Proposition 5 for $s\ge11$ is possible only in the first or last row of Section 4.3, and equality in the last row requires every edge of $J_s$. No assumption on the absence of cut vertices was used in Sections 4.2–4.4. The path condition supplies the restriction on paths leaving the cycle, and for a nine-cycle it also rules out spanning paths between distinct attachment sites of distinct exterior vertices. The cycle comparisons themselves use only maximality of the cycle.
+
+For clarity, consider the order-twenty case in which successive deletion of vertices of current degree at most four removes the whole graph. At most
+\[
+\displayfit{4(20-5)+\binom{5}{2}=70}
+\]
+edges are then possible, by counting the first fifteen deletions and the remaining five vertices. At the threshold every one of those deletions costs four edges and the last five vertices form a clique. The preceding proof still applies. With an eight-cycle longest, equality forces a clique on the four even vertices, joined to an independent set of sixteen, since $e(H)=22$ and every singleton has four neighbours avoiding $B$. With a nine-cycle longest the graph is $J_{20}$ minus one edge and has an independent set of size fifteen. In particular no positive difference between the deletion bound and the threshold is required.
+
+\section{The component orders}
+
+Let a partition $\lambda=(s_1,\ldots,s_k)$ of 21 be written in nonincreasing order, with repeated parts allowed. If these are the orders of the red components, then
+\[
+\displayfit{70\le e(R)\le M(\lambda)=\sum_i g(s_i).}
+\]
+All bounds in the sum are attainable simultaneously as one-colour graphs, by taking disjoint unions. Proposition 5 gives the following values in order.
+
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\fit{\begin{tabular}{@{}lr@{}}\toprule
+$s$ & $g(s)$ \\ \midrule
+$1,\ldots,10$ & $0,1,3,6,10,15,21,28,36,45$ \\
+$11,\ldots,21$ & $38,39,43,47,51,55,59,63,67,71,75$ \\
+\bottomrule\end{tabular}}
+\end{center}
+
+\subsection{Counting all partitions}
+
+Let $p(t,j)$ count partitions of $t$ into parts at most $j$. Put $p(0,j)=1$, $p(t,0)=0$ for $t>0$, and $p(t,j)=0$ for $t<0$. Separating partitions using a part $j$ gives, for $t,j>0$,
+\[
+\displayfit{p(t,j)=p(t,j-1)+p(t-j,j).}
+\]
+Deleting one largest part $j$ gives exactly $p(21-j,j)$ possibilities. The counts, maximum bounds and numbers with $M\ge70$ are as follows.
+
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\fit{\begin{tabular}{@{}lrrr@{}}\toprule
+Largest part $j$ & Partitions & Maximum $M$ & $M\ge70$ \\ \midrule
+1 & 1 & 0 & 0 \\
+2 & 10 & 10 & 0 \\
+3 & 37 & 21 & 0 \\
+4 & 72 & 30 & 0 \\
+5 & 101 & 40 & 0 \\
+6 & 110 & 48 & 0 \\
+7 & 105 & 63 & 0 \\
+8 & 89 & 66 & 0 \\
+9 & 73 & 75 & 4 \\
+10 & 55 & 90 & 8 \\
+11 & 42 & 83 & 2 \\
+12 & 30 & 75 & 1 \\
+13 & 22 & 71 & 1 \\
+14 & 15 & 68 & 0 \\
+15 & 11 & 66 & 0 \\
+16 & 7 & 65 & 0 \\
+17 & 5 & 65 & 0 \\
+18 & 3 & 66 & 0 \\
+19 & 2 & 68 & 0 \\
+20 & 1 & 71 & 1 \\
+21 & 1 & 75 & 1 \\
+\textbf{Total} & \textbf{792} & \textbf{90} & \textbf{18} \\
+\bottomrule\end{tabular}}
+\end{center}
+
+\subsection{Derivation of the threshold rows}
+
+For parts at most ten the sum of binomial coefficients is maximised by filling the largest allowed part repeatedly, then taking the remainder. Indeed, transferring one unit from a part $a$ to a part $b\ge a$, when $b$ is below the limit, increases the sum by $b-a+1$. Drop any zero part. This proves the maxima for $j\le10$, including $8+8+5$ with bound 66. For $j\ge11$ the remainder has size at most ten, so the maximum is $g(j)+\binom{21-j}{2}$.
+
+\point{$\bullet$}For $j=9$ the remaining twelve vertices must give at least 34. With parts at most seven they give at most $21+10=31$. A second nine allows any partition of three. An eight requires the full four together.
+\point{$\bullet$}For $j=10$ the remaining eleven must give at least 25. With parts at most five they give at most 20. A second part of six needs the whole five, and seven needs the whole four, since splitting four leaves at most three edges. An eight or nine permits every partition of the remainder. A second ten leaves one.
+\point{$\bullet$}For $j=11$ the remaining ten must give at least 32. Parts at most eight give at most $28+1=29$, leaving only ten or nine plus one. For $j=12$ the remaining nine must give 31 or more, so cannot split, as splitting gives at most 28. For $j=13$ the remaining eight must give at least 27, while splitting gives at most 21.
+\point{$\bullet$}For $14\le j\le19$ the maxima at $14+7,15+6,16+5,17+4,18+3,19+2$ are respectively $47+21,51+15,55+10,59+6,63+3,67+1$, all below 70. For 20 and 21 there is only one partition each.
+
+The following eighteen partitions meet the threshold.
+
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\fit{\begin{tabular}{@{}lrrr@{}}\toprule
+Partition & $M$ & Partition & $M$ \\ \midrule
+$9+9+3$ & 75 & $10+8+3$ & 76 \\
+$9+9+2+1$ & 73 & $10+9+1+1$ & 81 \\
+$9+9+1+1+1$ & 72 & $10+9+2$ & 82 \\
+$9+8+4$ & 70 & $10+10+1$ & 90 \\
+$10+6+5$ & 70 & $11+9+1$ & 74 \\
+$10+7+4$ & 72 & $11+10$ & 83 \\
+$10+8+1+1+1$ & 73 & $12+9$ & 75 \\
+$10+8+2+1$ & 74 & $13+8$ & 71 \\
+$20+1$ & 71 & $21$ & 75 \\
+\bottomrule\end{tabular}}
+\end{center}
+
+\section{Completion of the proof}
+
+If some collection of components has total order nine or ten, take its union on one side and all other vertices on the other. All cross edges are nonred. This gives $K_{9,12}$ or $K_{10,11}$ in the other two colours, contrary to Lemma 3. A sum of eleven or twelve works by taking the complementary collection. Fifteen of the eighteen partitions already have a part nine or ten.
+
+For $13+8$, at most 28 red edges lie on the eight vertices, so the connected component of order thirteen has at least $70-28=42$ edges. Choose seven of the eight or more independent vertices supplied by Proposition 6. They give the clique of Lemma 4 in the other two colours, in addition to the complete bipartite graph across the components.
+
+For $20+1$, all red edges lie in the order-twenty component. Choose fourteen independent vertices there by Proposition 6 and adjoin the isolate to obtain fifteen. For $21$ the same proposition directly gives fifteen independent vertices. In both cases the other two colours on those vertices contradict Lemma 1.
+
+This rules out every avoiding colouring on 21 vertices. Section 1 supplies the reverse bound, proving $R_3(P_{11})=21$. $\square$
+
+\section*{Appendix. Reproducible finite checks}
+
+The following Python 3 code checks the colouring in Section 1 and regenerates the partition tables from Proposition 5. Labels $0,\ldots,19$ are in lexicographic order of the triples. Each recursive choice of a part limits the next part to be no larger. Thus each partition appears once. The columns of the output after the three colour lines are the largest part, count, maximum, and the partitions reaching 70 with their bounds. The checks are supplementary to the proofs.
+
+{\footnotesize\begin{verbatim}
+from itertools import combinations
+from math import comb
+
+V = range(20)
+adj = [[set() for v in V] for c in range(3)]
+for u, v in combinations(V, 2):
+    c = 0 if u//10 == v//10 else 1 + ((u//5) % 2 != (v//5) % 2)
+    adj[c][u].add(v)
+    adj[c][v].add(u)
+for c, graph in enumerate(adj):
+    left, sizes = set(V), []
+    while left:
+        todo, size = [left.pop()], 0
+        while todo:
+            new = graph[todo.pop()] & left
+            left -= new
+            todo.extend(new)
+            size += 1
+        sizes.append(size)
+    print("colour", c, sum(map(len, graph))//2, sorted(sizes))
+
+def g(s):
+    return comb(s, 2) if s <= 10 else max(s+27, 4*s-9)
+
+def parts(t, j):
+    if t == 0:
+        yield ()
+    for a in range(1, min(t, j)+1):
+        for tail in parts(t-a, a):
+            yield (a,) + tail
+
+total = kept = 0
+for j in range(1, 22):
+    block = [(j,) + p for p in parts(21-j, j)]
+    scores = [sum(map(g, p)) for p in block]
+    high = ["+".join(map(str, p)) + "=" + str(m)
+            for p, m in zip(block, scores) if m >= 70]
+    print(j, len(block), max(scores), *high)
+    total += len(block)
+    kept += len(high)
+print("totals", total, kept)
+\end{verbatim}
+}
+
+Running this code under Python 3.14.3 gave the following output. The first three lines give the colour, its edge count and its list of component orders.
+
+{\footnotesize\begin{verbatim}
+colour 0 90 [10, 10]
+colour 1 50 [10, 10]
+colour 2 50 [10, 10]
+1 1 0
+2 10 10
+3 37 21
+4 72 30
+5 101 40
+6 110 48
+7 105 63
+8 89 66
+9 73 75 9+8+4=70 9+9+1+1+1=72 9+9+2+1=73 9+9+3=75
+10 55 90 10+6+5=70 10+7+4=72 10+8+1+1+1=73 10+8+2+1=74 10+8+3=76 10+9+1+1=81
+          10+9+2=82 10+10+1=90
+11 42 83 11+9+1=74 11+10=83
+12 30 75 12+9=75
+13 22 71 13+8=71
+14 15 68
+15 11 66
+16 7 65
+17 5 65
+18 3 66
+19 2 68
+20 1 71 20+1=71
+21 1 75 21=75
+totals 792 18
+\end{verbatim}
+}
+
+\subsection*{Independent checks and their scope}
+
+Sections 1–6 prove the theorem without computation. Two further checks approach the same conclusion differently. The first combines finite certificates with an argument about longest cycles. The second is a formal proof using longest paths. The following numbers are lower bounds on the independence number of a \textbf{connected} $P_{11}$-free graph at the indicated edge threshold.
+
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\fit{\begin{tabular}{@{}rp{.135\linewidth}p{.135\linewidth}p{.195\linewidth}p{.115\linewidth}p{.16\linewidth}@{}}\toprule
+Order & Edges at least & Proposition 6 & Separate cycle argument & Lean & Section 6 \\ \midrule
+13 & 42 & 8 & 7 & 7 & 7 \\
+20 & 70 & 15 & 15 & 14 & 14 \\
+21 & 70 & 15 & 16 & 15 & 15 \\
+\bottomrule\end{tabular}}
+\end{center}
+
+For example, on a longest nine-cycle the separate argument uses $30+3r$ for $d=3$, dispensing with the missing-triangle refinement of Section 4.3. At order thirteen this allows 42 edges and gives $r+d=7$. At orders twenty and twenty-one only $d=4$ survives. On a longest eight-cycle, if both ends of an exterior edge meet the odd set $B$, each has just one cycle neighbour. Its deficit is then at least $8-3=5$. Thus in the possible exceptional edge at order twenty-one one can retain an end avoiding $B$, giving all four odd vertices and at least twelve exterior vertices. The finite checks test the local configurations and arithmetic. The induction, the structure of the exterior components and the reduction to the four hosts are mathematical arguments.
+
+\textbf{The order-thirteen hypothesis.} Section 6 uses a single component of order thirteen. For comparison, among the 101 partitions of thirteen, the disconnected ones reaching 42 under $P_{11}$ avoidance alone are $10+3,10+2+1,10+1+1+1,9+4$, with maxima $48,46,45,42$. Indeed, the largest part at most eight gives at most $28+10$, and largest parts eleven and twelve give at most 39. A nine needs the remaining four together. A $K_{10}$ component is allowed and contains a $C_{10}$.
+
+If $C_{10}$ is also forbidden, the ten-vertex maximum is 37. Enlarge a non-Hamiltonian ten-vertex graph to a maximal one. Adding any missing edge gives a spanning cycle, so its endpoints were joined by a spanning path. Their degree sum is at most nine by the index argument in Section 4.3, and at most 28 edges miss both endpoints. A $K_9$ with a leaf attains 37. The first three maxima therefore drop to $40,38,37$, leaving only $9+4$ among disconnected partitions, attained by $K_9\sqcup K_4$. The table of 792 partitions in Section 5 uses the unrestricted ten-vertex cap 45.
+
+\subsection*{Finite certificates}
+
+For each two-colour host the question was whether all its edges could be coloured with two colours avoiding a monochromatic $P_{11}$. In the table, \texttt{k} denotes a clique and \texttt{b} a complete bipartite graph with the stated part sizes. A third index adds a clique of that order on the larger side. The four refutations (UNSAT) concern $K_{15},K_{10,11},K_{9,12}$ and $K_{8,13}$ with a $K_7$ added on the thirteen-vertex side. The four positive controls (SAT) are $K_{14},K_{10,10},K_{8,13}$ and $K_{8,13}$ with a $K_6$ on the thirteen-vertex side. Each returned colouring was checked by searching for simple paths in both colour graphs, extending a last vertex through unused neighbours from each possible start.
+
+Each row \texttt{h13} asks whether a \textbf{connected} simple graph $H$ on thirteen vertices, containing neither $P_{11}$ nor $C_{10}$, has the indicated edge lower bound and 5-core order (the last two indices, in that order). The two queries are $e(H)\ge42$ with $\alpha(H)\le6$, and $e(H)\ge44$ with no independence restriction. All ten answers were UNSAT. Thus these checks give the seven-set needed at 42 and an upper bound of 43 edges, attained by $J_{13}$.
+
+\textbf{Coverage.} Delete vertices of current degree at most four until none remain. Every subgraph of minimum degree at least five survives, since none of its vertices can be the first deleted from it. The remainder, called the 5-core, is therefore unique. Each nonempty component has at least six vertices. Its longest path has at most ten vertices and both endpoints have at least five neighbours on it. The overlap of the two sets of indices as in Section 4.3 closes it into a cycle, which spans the component by maximality of the path. Order ten is excluded. If there were two components, a shortest path between distinct components, extended at each end around its component cycle, would give at least twelve distinct vertices. Hence precisely the orders $0,6,7,8,9$ need testing.
+
+Use a Boolean variable for each available pair in lexicographic order. It records colour on a host and presence on thirteen vertices. In the latter case label the core first and the removed vertices in reverse deletion order. With empty core leave the first five unrestricted, since they can always be peeled. Test minimum degree five in a nonempty core and at most four earlier neighbours for every subsequent vertex. Count the edges in the initial group and the subsequent contributions by four indicators per vertex, the $j$th requiring at least $j$ earlier neighbours. In core order $0,6,7,8,9$ this gives capacities $42,43,45,48,52$. Thus the first two cases at 44 already fail on the count. A prefix count forced to reach the threshold suffices. Each claimed count must be supported by the previous count or by the previous count one lower and a true indicator. Exact counts always extend a graph to these variables. Demand a crossing edge on each of 4,095 cuts up to complementation, and at threshold 42 an edge in every one of the 1,716 seven-sets.
+
+For $K_{15}$ one may start with a longest monochromatic path of order nine or ten under the avoidance hypothesis. Indeed a graph with no nine-vertex path has at most $7n/2$ edges. Induct on $n$, summing over components and using the clique bound through order eight. In a larger connected graph the ends of a longest path of order $k\le8$ have degree sum less than $k$, since closing the path would allow an extension from outside. Deleting both costs at most seven edges. Two such graphs cover at most $2\lfloor105/2\rfloor=104$ edges. Label the path first, fix its colour and forbid an extension at either end or insertion between consecutive vertices. For bipartite hosts, fix the first row, interchange colours to give colour one at least half its entries in the first column group, and maximise the edge string over permutations of the other rows and within each column group (clique and remainder separately). This gives leading ones in that group. For the core calculation maximise over permutations of the initial group, which preserve all later predecessor counts. In each maximisation the first differing incidence of two interchangeable vertices decides the comparison with their swap. A maximum cannot have a zero at that incidence and a one at its replacement. Using just the first four comparisons for each adjacent pair in a bipartite group relaxes this restriction.
+
+\textbf{Replay.} The base clauses were reconstructed and checked against a separate enumeration. Each path or cycle clause was checked by tracing ten distinct edges with uniform polarity, including connectivity and the required number of vertices. A reverse unit propagation (RUP) step starts by falsifying its proposed clause. Each listed live antecedent forces its last unset literal until the last antecedent is false. Thus every satisfying assignment of the previous clauses satisfies the new one. Deletions weaken the set of conditions. A live derived empty clause suffices for contradiction, even when only some forbidden paths or cycles were used. A satisfying assignment to sampled clauses alone would be insufficient, which is why the controls have separate graph searches.
+
+Here $E$ counts edge variables, $P,C$ count path and cycle clauses, and hints count antecedent occurrences. RUP includes the final contradiction when present. The last column gives the live empty-clause identifier or a checked colouring.
+
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\fit{\begin{tabular}{@{}lrrrrrrrr@{}}\toprule
+Instance & $E$ & Base & $P$ & $C$ & RUP & Hints & Deletions & End \\ \midrule
+\texttt{k15} & 105 & 100 & 56474 & 0 & 116229 & 1199021 & 152820 & 172803 \\
+\texttt{b10\_11} & 110 & 276 & 75458 & 0 & 127509 & 1362322 & 132979 & 203243 \\
+\texttt{b9\_12} & 108 & 276 & 71937 & 0 & 87324 & 1046117 & 91923 & 159537 \\
+\texttt{b8\_13\_7} & 125 & 259 & 138006 & 0 & 186826 & 2356671 & 163689 & 325091 \\
+\texttt{k14} & 91 & 83 & 124 & 0 & 110 & 781 & 110 & SAT \\
+\texttt{b10\_10} & 100 & 260 & 17916 & 0 & 10843 & 68932 & 9624 & SAT \\
+\texttt{b8\_13} & 104 & 277 & 818 & 0 & 846 & 2233 & 902 & SAT \\
+\texttt{b8\_13\_6} & 119 & 258 & 70971 & 0 & 62637 & 584934 & 58310 & SAT \\
+\texttt{h13\_42\_0} & 78 & 9027 & 24648 & 23442 & 119375 & 1085290 & 155695 & 176492 \\
+\texttt{h13\_42\_6} & 78 & 9270 & 11804 & 11292 & 60133 & 840452 & 52920 & 92499 \\
+\texttt{h13\_42\_7} & 78 & 9653 & 11076 & 10634 & 128363 & 3147372 & 127210 & 159726 \\
+\texttt{h13\_42\_8} & 78 & 10215 & 13000 & 12620 & 193059 & 8150838 & 199481 & 228894 \\
+\texttt{h13\_42\_9} & 78 & 11004 & 10244 & 9910 & 103534 & 5725512 & 92567 & 134692 \\
+\texttt{h13\_44\_0} & 78 & 7185 & 0 & 0 & 1 & 2 & 1 & 7186 \\
+\texttt{h13\_44\_6} & 78 & 7343 & 0 & 0 & 106 & 317 & 4209 & 7449 \\
+\texttt{h13\_44\_7} & 78 & 7777 & 4404 & 4294 & 20750 & 140323 & 32334 & 37225 \\
+\texttt{h13\_44\_8} & 78 & 8351 & 6356 & 6187 & 32979 & 823126 & 37060 & 53873 \\
+\texttt{h13\_44\_9} & 78 & 9156 & 5608 & 5546 & 44149 & 1597910 & 49558 & 64459 \\
+\bottomrule\end{tabular}}
+\end{center}
+
+The 14 refutations used 1,220,337 RUP steps and the four positive controls used another 74,436. For one complete set of 18 instances the two readers agreed on 693,539 original clauses, comprising 90,770 base clauses, 518,844 path clauses (218,251 excluding colour zero and 300,593 excluding colour one or the all-present path), and 83,925 cycle clauses. They checked 1,294,773 RUP steps, 28,132,153 hints and 1,361,392 deletions. Each of the three C++ verification runs with its Python graph tests rejected all 36 negative controls, including disconnected cuts, repeated edges, changed premises, stale hints, invalid deletions, missing contradictions, truncated records and invalid colourings.
+
+Read each indented continuation as part of the preceding string. The four colour strings below use increasing pairs $u<v$ starting at zero, with the smaller side first and any extra clique first within the larger side.
+
+{\footnotesize\begin{verbatim}
+k14         1111111110000111111110000111111100001111110000111110000111100001
+            110000110000100000000111111
+b10_10      1111100000111110000011111000001111100000111110000000000111110000
+            011111000001111100000111110000011111
+b8_13       1111111111111111111111111111111111111111111111111111100000000000
+            0100000000000010000000000001000000000000
+b8_13_6     1111110000000111111000000011111100000001111110000000000000111111
+            1000000111111100000011111110000001111111111100000000111
+\end{verbatim}
+}
+
+The separate search on the Section 1 colouring checked all 190 edges, recovered the counts $90,50,50$ and found no monochromatic $P_{11}$. There were 1,314 Python and 1,216 C++ path and cycle comparisons. Additional checks covered 34 constructions, the connected bounds through order 21, and the 18 qualifying partitions out of 792. The partition test takes the connected caps as input.
+
+\textbf{Reproduction.} The runs used Python 3.14.3 and Apple clang 21.0.0 (clang-2100.5.3.3, arm64-apple-darwin27.2.0) with \texttt{-std=c++20 \allowbreak{}-O3 \allowbreak{}-Wall \allowbreak{}-Wextra \allowbreak{}-Werror}. Only generation linked CaDiCaL 3.1.0, in plain mode with seed 11. The C++ and Python graph checks used seeds 110021 and 211110. In a fresh working copy of \texttt{verifier}, run \texttt{python3 \allowbreak{}-B \allowbreak{}restore.py} to decode the reference certificates. For regeneration, set \texttt{CADICAL} as described in \texttt{REPORT.md}. The three principal commands inside separate verifier directories are \texttt{./\allowbreak{}replay.sh} on the reference archives, \texttt{./\allowbreak{}run.sh} in a second copy starting without binaries, reports or archives, then \texttt{./\allowbreak{}replay.sh} on the regenerated archives with the generation report in a third copy. The two standalone replays require no solver. Each rebuilds the checker and tests the colourings.
+
+All 18 regenerated compressed archives matched byte for byte (83,331,264 bytes in total). Both replay reports and the generation report agreed with their respective reference reports after removal of elapsed times alone (24, 24 and 42 numbers respectively). A separate Python reader using the same audited base formulas rechecked all proof events and tested the colourings by reachable vertex subsets. The certificate checks concern these finite instances under the stated encodings. They do not enumerate all connected graphs of orders twenty and twenty-one.
+
+\subsection*{Formal proof}
+
+The formal argument counts the 420 ordered pairs of distinct vertices to obtain a colour with at least 70 edges. A component of order nine through twelve gives a cut containing $K_{9,11}$, and components of order at most eight together give at most 66 edges. For a component of order $n\ge13$ the necessary density is $e\ge70-\binom{21-n}{2}$. The proof uses a longest path of order $m\le10$. When all exterior vertices see at most three path vertices the bound $3n+2$ rules out this density. Four neighbours require nonconsecutive internal positions, giving one pattern at $m=9$ and five at $m=10$. Longer-path witnesses checked by kernel reduction bound the chords and control the exterior edges. The exterior contributes at most $4(n-m)$ edges. The path vertices span at most $4m-9$ edges, and either the component has an independent set of size at least $n-6$ or the latter edge bound improves to $4m-15$. Comparing with the density requirement leaves $n=13,20,21$ and the independent set. This proof establishes the Ramsey statements below. The full classification of extremizers in Proposition 5, the stronger intermediate conclusions in the table, and the finite certificate checker are outside those statements.
+
+The Ramsey definition takes the infimum of natural orders forcing a copy in some member of an edge partition of the complete graph. Off the diagonal, each pair belongs to exactly one colour graph. Reading that colour in either direction yields a symmetric function, and conversely the three off-diagonal level sets give the partition. A copy of the path is an injective sequence with ten consecutive edges. No condition is placed on chords. Nonemptiness of the defining set and restriction of the twenty-vertex colouring justify the strict lower inequality. The last two statements quantify over symmetric colourings. The upper one requires an injective map from $\mathrm{Fin}\ 11$ and a common colour on all ten pairs indexed by $\mathrm{Fin}\ 10$. The lower one asserts the existence of a colouring admitting no such map and colour. Its witness is the Section 1 colouring. The diagonal is immaterial.
+
+\textbf{Build and inspection.} Lean 4.33.1 reported target \texttt{arm64-apple-darwin24.6.0} and commit \texttt{819816b2e0\allowbreak{}a3bf405af4\allowbreak{}5ae5c7af24\allowbreak{}91d8f5bee6}. The pinned Formal Conjectures commit was \texttt{9097e2f90e\allowbreak{}66d2f62442\allowbreak{}09cb1c07f7\allowbreak{}120d17ec53}. The Mathlib commit was \texttt{0df444a360\allowbreak{}eaa60ab8c1\allowbreak{}1dca51a86a\allowbreak{}f692955474}.
+
+Start with empty project output and the installed package libraries at the pinned revisions. Put the fresh output first on \texttt{LEAN\_PATH}, followed by those libraries. Compile the official \texttt{EdgeColouring} and \texttt{Ramsey} modules in their original namespaces, then the 32 local modules in import order through \texttt{R3P11Main} and \texttt{AuditR3P11}. The invocation for each is \texttt{lean \allowbreak{}-t0 \allowbreak{}-j2 \allowbreak{}-DwarningAsError=true \allowbreak{}-R \allowbreak{}ROOT \allowbreak{}-o \allowbreak{}OBJECT \allowbreak{}SOURCE}, where ROOT is the source root for that module and OBJECT follows its module path under the fresh output. All 34 compilations exited zero with zero warnings. The source scan found no placeholders (\texttt{sorry}, \texttt{admit}), new axioms, \texttt{native\_decide}, \texttt{unsafe}, \texttt{extern}, \texttt{implemented\_by}, \texttt{ofReduceBool} or \texttt{trustCompiler}. Each rebuilt object matched its reference. An independent invocation of stock \texttt{leanchecker \allowbreak{}-v \allowbreak{}MODULE} for each compiled module replayed all 34 successfully.
+
+Run \texttt{./\allowbreak{}build.sh} from the \texttt{lean} directory after setting the two paths described in the package instructions. This rebuilds the modules and checks the signatures and axiom lists. The independent kernel replay was a separate check. The inspection imports the rebuilt declarations, checks them at the five stated types, and prints the types with \texttt{pp.funBinderTypes} and \texttt{pp.piBinderTypes} true and \texttt{pp.fieldNotation} false. The build and the separate inspection gave identical output for the five queries and their axiom lists.
+
+The independent clean-room build took 49 seconds from an empty project object directory. The proof has no SAT dependency. The CaDiCaL and online RUP checks concern only the supplementary finite certificates.
+
+The five signatures and axiom lists appear in
+\texttt{lean/\allowbreak{}KERNEL\_AUDIT\_RECEIPT.txt}. For each declaration, the reported
+axioms are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+\textbf{SHA-256 fingerprints.} For each collection, sort the relative names in ASCII order and hash the concatenation of one line per file (lowercase SHA-256 of its bytes, two spaces, name, LF). Use \texttt{lean/\allowbreak{}src/\allowbreak{}} for local sources, the logical prefix \texttt{evidence/\allowbreak{}lean/\allowbreak{}official/\allowbreak{}} for the two official source basenames taken from the pinned dependency, \texttt{verifier/\allowbreak{}certificates/\allowbreak{}} for the instance names with suffix \texttt{.p11.gz}, and \texttt{verifier/\allowbreak{}} for the programs. The twelve programs are \texttt{audit.py}, \texttt{build.sh}, \texttt{cycles.py}, \texttt{formula.py}, \texttt{generate.cpp}, \texttt{graphs.py}, \texttt{replay.cpp}, \texttt{replay.sh}, \texttt{run.sh}, \texttt{search.hpp}, \texttt{self.cpp}, \texttt{verify\_p11.py}. The third row uses the twelve portable verifier programs in this edition. The last two rows hash the inspection receipt and the original local solver library, respectively.
+
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\fit{\begin{tabular}{@{}lr@{}}\toprule
+Material & SHA-256 \\ \midrule
+34 compiled Lean sources & \begin{tabular}{@{}l@{}}\texttt{665257e582c475b4b5184a9bfe5dc70e}\\[-2pt]\texttt{8546df2b9ed254dc3ff3c96252d5df73}\end{tabular} \\
+18 compressed certificates & \begin{tabular}{@{}l@{}}\texttt{091c3031f79ece1958edf8e50cddd9b9}\\[-2pt]\texttt{ce6f9fdb6e3350ebaa634c91ca2cd3ea}\end{tabular} \\
+12 verifier sources and scripts & \begin{tabular}{@{}l@{}}\texttt{28c41e0d8caff7be7772791c051a46a9}\\[-2pt]\texttt{feeb16d06262bf7656e7f1d04f40347f}\end{tabular} \\
+Inspection output & \begin{tabular}{@{}l@{}}\texttt{f482dcf8eead740acaa9b338c78dd199}\\[-2pt]\texttt{87bf762ac5c505f20f58a97cb74268eb}\end{tabular} \\
+CaDiCaL static library & \begin{tabular}{@{}l@{}}\texttt{2bdf254ab5e3523b374ed5f69d6b46c4}\\[-2pt]\texttt{63cbebaa3e6d446e608fead46024b4a1}\end{tabular} \\
+\bottomrule\end{tabular}}
+\end{center}
+
+\section*{Acknowledgments and Use of Automated Tools}
+The author directed the problem formulation, proof strategy, literature checks, and verification pipeline, and takes full responsibility for the mathematical content of this paper. Large language models and automated reasoning workflows (including OpenAI Codex/GPT, Anthropic Claude, and Google Gemini systems) were used to assist with proof search, case analysis, drafting, adversarial review, and Lean~4 formalization. No step of the main theorem relies on trusting any AI-generated text: the complete proof is independently machine-checked by the unmodified Lean~4.33.1 kernel using only the standard axioms (\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}), and all companion scripts and source files are publicly archived for reproducible verification.
+
+\begin{thebibliography}{1}
+\bibitem{Shao} Z. Shao, E. Zhu, J. Xu and S. Kosari,
+\emph{The three-color Ramsey number of the ten-vertex path},
+Zenodo preprint (2026), \href{https://doi.org/10.5281/zenodo.24520706}{doi:10.5281/zenodo.24520706}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,2637 @@
+{
+  "cases": {
+    "b10_10": {
+      "archive": "certificates/b10_10.p11.gz",
+      "base_groups": {
+        "host_order": 255,
+        "majority": 5
+      },
+      "bytes": 465629,
+      "generation_seconds": 0.326734,
+      "generator": {
+        "conflicts": 2254,
+        "deleted": 9624,
+        "derived": 10843,
+        "original": 18176,
+        "rounds": 481,
+        "solver": "3.1.0"
+      },
+      "replay_seconds": 0.018816,
+      "sha256": "6ea0aad33bc15f55d60fd8b242a9fbf40ec3d664883b3bb4f8f68ad12a2d0367",
+      "spec_sha256": "dc3ea73e6108b64b4101e5d44797243417584b41a7639c411d7e5be43afd0b15",
+      "trace_bytes": 2045639,
+      "trace_sha256": "b5bc4c856e349b3161de3faf5ccd1e8a72c818534993ccb5c6e45a7787d3269e",
+      "verified": {
+        "base": 260,
+        "bits": "1111100000111110000011111000001111100000111110000000000111110000011111000001111100000111110000011111",
+        "cycles": 0,
+        "deletions": 9624,
+        "edges": 100,
+        "empty_id": 0,
+        "hints": 68932,
+        "model": {
+          "colors": [
+            {
+              "c10": [
+                0,
+                15,
+                1,
+                16,
+                2,
+                17,
+                3,
+                18,
+                4,
+                19
+              ],
+              "components": [
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  15,
+                  16,
+                  17,
+                  18,
+                  19
+                ],
+                [
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  11,
+                  12,
+                  13,
+                  14
+                ]
+              ],
+              "edges": 50,
+              "p11": null
+            },
+            {
+              "c10": [
+                0,
+                10,
+                1,
+                11,
+                2,
+                12,
+                3,
+                13,
+                4,
+                14
+              ],
+              "components": [
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  10,
+                  11,
+                  12,
+                  13,
+                  14
+                ],
+                [
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  15,
+                  16,
+                  17,
+                  18,
+                  19
+                ]
+              ],
+              "edges": 50,
+              "p11": null
+            }
+          ],
+          "edges": 100,
+          "vertices": 20
+        },
+        "original": 18176,
+        "paths_one": 8604,
+        "paths_zero": 9312,
+        "rup": 10843,
+        "status": "SAT",
+        "variables": 100
+      }
+    },
+    "b10_11": {
+      "archive": "certificates/b10_11.p11.gz",
+      "base_groups": {
+        "host_order": 270,
+        "majority": 6
+      },
+      "bytes": 6665076,
+      "generation_seconds": 5.027466,
+      "generator": {
+        "conflicts": 58413,
+        "deleted": 132979,
+        "derived": 127509,
+        "original": 75734,
+        "rounds": 1845,
+        "solver": "3.1.0"
+      },
+      "replay_seconds": 0.197813,
+      "sha256": "9f63da337ed90d188f20c5919eb0f15e93831c8a95ec0e201725f91681975bd2",
+      "spec_sha256": "f523a896984c88c71f3f3b4a3a22e5fdcd1fe869f985d5154650ed9c85b72529",
+      "trace_bytes": 23784104,
+      "trace_sha256": "ff74a843e9faf60ed7e4fd08896949a9198b01c0a03b8fc1e7b8a407c593d3a4",
+      "verified": {
+        "base": 276,
+        "bits": "",
+        "cycles": 0,
+        "deletions": 132979,
+        "edges": 110,
+        "empty_id": 203243,
+        "hints": 1362322,
+        "original": 75734,
+        "paths_one": 37601,
+        "paths_zero": 37857,
+        "rup": 127509,
+        "status": "UNSAT",
+        "variables": 110
+      }
+    },
+    "b8_13": {
+      "archive": "certificates/b8_13.p11.gz",
+      "base_groups": {
+        "host_order": 270,
+        "majority": 7
+      },
+      "bytes": 21722,
+      "generation_seconds": 0.186964,
+      "generator": {
+        "conflicts": 0,
+        "deleted": 902,
+        "derived": 846,
+        "original": 1095,
+        "rounds": 43,
+        "solver": "3.1.0"
+      },
+      "replay_seconds": 0.004671,
+      "sha256": "2ce52fc139d5103d958819acdaf307397d698b85c01192228ae73a7a94347ebf",
+      "spec_sha256": "4766e6998761edafc12fb68ad1ea25a064c02d5e587d11ef2e0e397e32b05045",
+      "trace_bytes": 129917,
+      "trace_sha256": "7e41cdad4950f506109a763f9b9dc53de66ed7f15fd83f196be999f95d7b96f7",
+      "verified": {
+        "base": 277,
+        "bits": "11111111111111111111111111111111111111111111111111111000000000000100000000000010000000000001000000000000",
+        "cycles": 0,
+        "deletions": 902,
+        "edges": 104,
+        "empty_id": 0,
+        "hints": 2233,
+        "model": {
+          "colors": [
+            {
+              "c10": null,
+              "components": [
+                [
+                  0
+                ],
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4,
+                  5,
+                  6,
+                  7,
+                  9,
+                  10,
+                  11,
+                  12,
+                  13,
+                  14,
+                  15,
+                  16,
+                  17,
+                  18,
+                  19,
+                  20
+                ],
+                [
+                  8
+                ]
+              ],
+              "edges": 48,
+              "p11": null
+            },
+            {
+              "c10": null,
+              "components": [
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  11,
+                  12,
+                  13,
+                  14,
+                  15,
+                  16,
+                  17,
+                  18,
+                  19,
+                  20
+                ]
+              ],
+              "edges": 56,
+              "p11": null
+            }
+          ],
+          "edges": 104,
+          "vertices": 21
+        },
+        "original": 1095,
+        "paths_one": 797,
+        "paths_zero": 21,
+        "rup": 846,
+        "status": "SAT",
+        "variables": 104
+      }
+    },
+    "b8_13_6": {
+      "archive": "certificates/b8_13_6.p11.gz",
+      "base_groups": {
+        "host_order": 255,
+        "majority": 3
+      },
+      "bytes": 3348614,
+      "generation_seconds": 5.099992,
+      "generator": {
+        "conflicts": 28429,
+        "deleted": 58310,
+        "derived": 62637,
+        "original": 71229,
+        "rounds": 1743,
+        "solver": "3.1.0"
+      },
+      "replay_seconds": 0.110977,
+      "sha256": "ea2e4c954d736cdeb8a71e4dc45ef591ad2241eba563ba173be61affe035c744",
+      "spec_sha256": "8d38c8eadc5fa5e6927a4cb2b68e946c607132d8d8561dd7e900c4cc3742c3e1",
+      "trace_bytes": 12682605,
+      "trace_sha256": "5aabb7291ae981232b93bdb5ccd24d5eb8fdee53cdebf44d80d716d84280f0c9",
+      "verified": {
+        "base": 258,
+        "bits": "11111100000001111110000000111111000000011111100000000000001111111000000111111100000011111110000001111111111100000000111",
+        "cycles": 0,
+        "deletions": 58310,
+        "edges": 119,
+        "empty_id": 0,
+        "hints": 584934,
+        "model": {
+          "colors": [
+            {
+              "c10": [
+                4,
+                8,
+                5,
+                9,
+                6,
+                11,
+                7,
+                12,
+                10,
+                13
+              ],
+              "components": [
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  14,
+                  15,
+                  16,
+                  17,
+                  18,
+                  19,
+                  20
+                ],
+                [
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  11,
+                  12,
+                  13
+                ]
+              ],
+              "edges": 60,
+              "p11": null
+            },
+            {
+              "c10": [
+                0,
+                8,
+                1,
+                9,
+                2,
+                10,
+                3,
+                11,
+                12,
+                13
+              ],
+              "components": [
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  8,
+                  9,
+                  10,
+                  11,
+                  12,
+                  13
+                ],
+                [
+                  4,
+                  5,
+                  6,
+                  7,
+                  14,
+                  15,
+                  16,
+                  17,
+                  18,
+                  19,
+                  20
+                ]
+              ],
+              "edges": 59,
+              "p11": null
+            }
+          ],
+          "edges": 119,
+          "vertices": 21
+        },
+        "original": 71229,
+        "paths_one": 35070,
+        "paths_zero": 35901,
+        "rup": 62637,
+        "status": "SAT",
+        "variables": 119
+      }
+    },
+    "b8_13_7": {
+      "archive": "certificates/b8_13_7.p11.gz",
+      "base_groups": {
+        "host_order": 255,
+        "majority": 4
+      },
+      "bytes": 10518613,
+      "generation_seconds": 16.705114,
+      "generator": {
+        "conflicts": 103743,
+        "deleted": 163689,
+        "derived": 186826,
+        "original": 138265,
+        "rounds": 3354,
+        "solver": "3.1.0"
+      },
+      "replay_seconds": 0.283592,
+      "sha256": "d8f10194fdbe81b55a8827abf651286e16cc1e4108636dcbca36690993617180",
+      "spec_sha256": "6fa206701c5377caa95f4d3cb14c35eb3659aedb75f3ae0922872d75422e6d16",
+      "trace_bytes": 38263805,
+      "trace_sha256": "abb4c0b20313a86173c4c4402ea17c7d1801b661001c55113a8579f1d1f4a7e2",
+      "verified": {
+        "base": 259,
+        "bits": "",
+        "cycles": 0,
+        "deletions": 163689,
+        "edges": 125,
+        "empty_id": 325091,
+        "hints": 2356671,
+        "original": 138265,
+        "paths_one": 68418,
+        "paths_zero": 69588,
+        "rup": 186826,
+        "status": "UNSAT",
+        "variables": 125
+      }
+    },
+    "b9_12": {
+      "archive": "certificates/b9_12.p11.gz",
+      "base_groups": {
+        "host_order": 270,
+        "majority": 6
+      },
+      "bytes": 5022443,
+      "generation_seconds": 5.443002,
+      "generator": {
+        "conflicts": 47376,
+        "deleted": 91923,
+        "derived": 87324,
+        "original": 72213,
+        "rounds": 1775,
+        "solver": "3.1.0"
+      },
+      "replay_seconds": 0.125026,
+      "sha256": "c583e250526e4fcbb5c7d7fff91283bf86e6c618285d5b040e667c3e9c17d567",
+      "spec_sha256": "49e79b26fd3093f8038126e9e19db7d3d7ddbfb0c8077418602cdca1193fe715",
+      "trace_bytes": 17966800,
+      "trace_sha256": "f1a36f7097f12203a0fc01b52dacceca0980a85488225b2c378505ca07afa7e7",
+      "verified": {
+        "base": 276,
+        "bits": "",
+        "cycles": 0,
+        "deletions": 91923,
+        "edges": 108,
+        "empty_id": 159537,
+        "hints": 1046117,
+        "original": 72213,
+        "paths_one": 35685,
+        "paths_zero": 36252,
+        "rup": 87324,
+        "status": "UNSAT",
+        "variables": 108
+      }
+    },
+    "h13_42_0": {
+      "archive": "certificates/h13_42_0.p11.gz",
+      "base_groups": {
+        "alpha": 1716,
+        "connected": 4095,
+        "core_order": 310,
+        "count": 127,
+        "peel": 1716,
+        "slot": 1062,
+        "target": 1
+      },
+      "bytes": 6146290,
+      "generation_seconds": 1.637683,
+      "generator": {
+        "conflicts": 56963,
+        "deleted": 155695,
+        "derived": 119375,
+        "original": 57117,
+        "rounds": 475,
+        "solver": "3.1.0"
+      },
+      "replay_seconds": 0.16481,
+      "sha256": "1e4d221df066d42d1e95cc9ad2858b916b2ed4209fd5c9cfbd31e40246b77697",
+      "spec_sha256": "c3c534048566d80fde1d98ca8e7d38a63d988a91b1730bb81c521cdfb9efdd40",
+      "trace_bytes": 22679355,
+      "trace_sha256": "8b78ab874cca97d67465be7a00cc6307276a82ad97538fea99ca633cf021d406",
+      "verified": {
+        "base": 9027,
+        "bits": "",
+        "cycles": 23442,
+        "deletions": 155695,
+        "edges": 78,
+        "empty_id": 176492,
+        "hints": 1085290,
+        "original": 57117,
+        "paths_one": 24648,
+        "paths_zero": 0,
+        "rup": 119375,
+        "status": "UNSAT",
+        "variables": 295
+      }
+    },
+    "h13_42_6": {
+      "archive": "certificates/h13_42_6.p11.gz",
+      "base_groups": {
+        "alpha": 1716,
+        "connected": 4095,
+        "core_order": 465,
+        "count": 212,
+        "min_degree": 30,
+        "peel": 1715,
+        "slot": 1036,
+        "target": 1
+      },
+      "bytes": 2976766,
+      "generation_seconds": 0.642645,
+      "generator": {
+        "conflicts": 31370,
+        "deleted": 52920,
+        "derived": 60133,
+        "original": 32366,
+        "rounds": 228,
+        "solver": "3.1.0"
+      },
+      "replay_seconds": 0.088034,
+      "sha256": "fa3389a5140d6a06969554012fc6c1dbaa34bab0663c99ffb0463c7dca1f1293",
+      "spec_sha256": "26d2b76b19993693300319b4bd9cdfd38b86dd9fd81d75aee4db0463221813af",
+      "trace_bytes": 12005981,
+      "trace_sha256": "548e79b94fd1ea2ffd03b377ebcf047e852c80796f43fe30531a50d172cfc2cd",
+      "verified": {
+        "base": 9270,
+        "bits": "",
+        "cycles": 11292,
+        "deletions": 52920,
+        "edges": 78,
+        "empty_id": 92499,
+        "hints": 840452,
+        "original": 32366,
+        "paths_one": 11804,
+        "paths_zero": 0,
+        "rup": 60133,
+        "status": "UNSAT",
+        "variables": 384
+      }
+    },
+    "h13_42_7": {
+      "archive": "certificates/h13_42_7.p11.gz",
+      "base_groups": {
+        "alpha": 1716,
+        "connected": 4095,
+        "core_order": 651,
+        "count": 382,
+        "min_degree": 105,
+        "peel": 1709,
+        "slot": 994,
+        "target": 1
+      },
+      "bytes": 8722209,
+      "generation_seconds": 2.020729,
+      "generator": {
+        "conflicts": 95324,
+        "deleted": 127210,
+        "derived": 128363,
+        "original": 31363,
+        "rounds": 214,
+        "solver": "3.1.0"
+      },
+      "replay_seconds": 0.221214,
+      "sha256": "22a26477fb3f0200502915d67cdc6ae4cc97fb79eea633b36e62206655449cac",
+      "spec_sha256": "944ed0bccae979c4c5ea95b41ae8e2bdfca1ea67938b1611bc241606f202e710",
+      "trace_bytes": 33940566,
+      "trace_sha256": "3e68923b208a19d106fd277655ca9b8ebecfbcb4d79889814103d1dc84b887bc",
+      "verified": {
+        "base": 9653,
+        "bits": "",
+        "cycles": 10634,
+        "deletions": 127210,
+        "edges": 78,
+        "empty_id": 159726,
+        "hints": 3147372,
+        "original": 31363,
+        "paths_one": 11076,
+        "paths_zero": 0,
+        "rup": 128363,
+        "status": "UNSAT",
+        "variables": 526
+      }
+    },
+    "h13_42_8": {
+      "archive": "certificates/h13_42_8.p11.gz",
+      "base_groups": {
+        "alpha": 1716,
+        "connected": 4095,
+        "core_order": 868,
+        "count": 637,
+        "min_degree": 280,
+        "peel": 1688,
+        "slot": 930,
+        "target": 1
+      },
+      "bytes": 15841743,
+      "generation_seconds": 3.147715,
+      "generator": {
+        "conflicts": 132974,
+        "deleted": 199481,
+        "derived": 193059,
+        "original": 35835,
+        "rounds": 251,
+        "solver": "3.1.0"
+      },
+      "replay_seconds": 0.429112,
+      "sha256": "99cd3a93a3383d9e16f47cd6435a43d9e1620b46f2f18517ecebdce9869b01ed",
+      "spec_sha256": "b074c185e237bac0176ba3cbd5bc04f1ec4d358f6761d350e11458648b056bf0",
+      "trace_bytes": 72493326,
+      "trace_sha256": "995bd4dff5b89cadaecce2b8054e3a14928a16ee559bae7c178a0dc1dc05b1fb",
+      "verified": {
+        "base": 10215,
+        "bits": "",
+        "cycles": 12620,
+        "deletions": 199481,
+        "edges": 78,
+        "empty_id": 228894,
+        "hints": 8150838,
+        "original": 35835,
+        "paths_one": 13000,
+        "paths_zero": 0,
+        "rup": 193059,
+        "status": "UNSAT",
+        "variables": 721
+      }
+    },
+    "h13_42_9": {
+      "archive": "certificates/h13_42_9.p11.gz",
+      "base_groups": {
+        "alpha": 1716,
+        "connected": 4095,
+        "core_order": 1116,
+        "count": 977,
+        "min_degree": 630,
+        "peel": 1632,
+        "slot": 837,
+        "target": 1
+      },
+      "bytes": 10794521,
+      "generation_seconds": 1.967601,
+      "generator": {
+        "conflicts": 82009,
+        "deleted": 92567,
+        "derived": 103534,
+        "original": 31158,
+        "rounds": 198,
+        "solver": "3.1.0"
+      },
+      "replay_seconds": 0.257368,
+      "sha256": "28775a1a4911ec2d399ab90dc073be588cebfe5a5d8ae957704ad06e743388cb",
+      "spec_sha256": "9ffc1568a51addaf23953f7eb1a1ae6dfd20fbb2ff3a5e7b02d473de870a075e",
+      "trace_bytes": 49716494,
+      "trace_sha256": "52ed34a663add759ec8fdc83a64232ba7274001a153c4d08aff633ad5c453ab2",
+      "verified": {
+        "base": 11004,
+        "bits": "",
+        "cycles": 9910,
+        "deletions": 92567,
+        "edges": 78,
+        "empty_id": 134692,
+        "hints": 5725512,
+        "original": 31158,
+        "paths_one": 10244,
+        "paths_zero": 0,
+        "rup": 103534,
+        "status": "UNSAT",
+        "variables": 969
+      }
+    },
+    "h13_44_0": {
+      "archive": "certificates/h13_44_0.p11.gz",
+      "base_groups": {
+        "connected": 4095,
+        "core_order": 310,
+        "count": 1,
+        "peel": 1716,
+        "slot": 1062,
+        "target": 1
+      },
+      "bytes": 67313,
+      "generation_seconds": 0.022056,
+      "generator": {
+        "conflicts": 0,
+        "deleted": 1,
+        "derived": 1,
+        "original": 7185,
+        "rounds": 1,
+        "solver": "3.1.0"
+      },
+      "replay_seconds": 0.014103,
+      "sha256": "fee008271c27db28416429a9945f6ac7277f55b2849f56bf3a57f8777335a29a",
+      "spec_sha256": "a7b1fe5d705fd274a90b53ecdd52f4d0558d8c2a9facb0dc244caa84d217a40d",
+      "trace_bytes": 591506,
+      "trace_sha256": "3f0868ec60dfd40ac2d31107b9f7d03f5eb17ba1b95ccdd44256467df2bfad92",
+      "verified": {
+        "base": 7185,
+        "bits": "",
+        "cycles": 0,
+        "deletions": 1,
+        "edges": 78,
+        "empty_id": 7186,
+        "hints": 2,
+        "original": 7185,
+        "paths_one": 0,
+        "paths_zero": 0,
+        "rup": 1,
+        "status": "UNSAT",
+        "variables": 211
+      }
+    },
+    "h13_44_6": {
+      "archive": "certificates/h13_44_6.p11.gz",
+      "base_groups": {
+        "connected": 4095,
+        "core_order": 465,
+        "count": 1,
+        "min_degree": 30,
+        "peel": 1715,
+        "slot": 1036,
+        "target": 1
+      },
+      "bytes": 91834,
+      "generation_seconds": 0.022313,
+      "generator": {
+        "conflicts": 0,
+        "deleted": 4209,
+        "derived": 106,
+        "original": 7343,
+        "rounds": 1,
+        "solver": "3.1.0"
+      },
+      "replay_seconds": 0.018465,
+      "sha256": "b50bf4dbc9b81dcca49a93b528dc175f42a36273c8d045dc791ac95f510efb1c",
+      "spec_sha256": "cf20517925ba8a1ace5bbfb7c75e75ccfc17b2e086e1a0f332e94cd706451dba",
+      "trace_bytes": 1087115,
+      "trace_sha256": "ffebf670f41a99e4156cf353a00f32398c624270e871b56b7b70e958dfd4428f",
+      "verified": {
+        "base": 7343,
+        "bits": "",
+        "cycles": 0,
+        "deletions": 4209,
+        "edges": 78,
+        "empty_id": 7449,
+        "hints": 317,
+        "original": 7343,
+        "paths_one": 0,
+        "paths_zero": 0,
+        "rup": 106,
+        "status": "UNSAT",
+        "variables": 257
+      }
+    },
+    "h13_44_7": {
+      "archive": "certificates/h13_44_7.p11.gz",
+      "base_groups": {
+        "connected": 4095,
+        "core_order": 651,
+        "count": 222,
+        "min_degree": 105,
+        "peel": 1709,
+        "slot": 994,
+        "target": 1
+      },
+      "bytes": 921730,
+      "generation_seconds": 0.108931,
+      "generator": {
+        "conflicts": 3581,
+        "deleted": 32334,
+        "derived": 20750,
+        "original": 16475,
+        "rounds": 86,
+        "solver": "3.1.0"
+      },
+      "replay_seconds": 0.036579,
+      "sha256": "044baa209577e5f0d204fdf50eb18aac8d8f605c327c0d7f60f52c7a091876e8",
+      "spec_sha256": "4becbda5407a8d5d0d2233d77e3798917fe6626dfd75dc30648e5481fec3426e",
+      "trace_bytes": 4262363,
+      "trace_sha256": "c450b60b28de4d2e304a726c4e64014bac99e38463a801521aa09af3529c859c",
+      "verified": {
+        "base": 7777,
+        "bits": "",
+        "cycles": 4294,
+        "deletions": 32334,
+        "edges": 78,
+        "empty_id": 37225,
+        "hints": 140323,
+        "original": 16475,
+        "paths_one": 4404,
+        "paths_zero": 0,
+        "rup": 20750,
+        "status": "UNSAT",
+        "variables": 446
+      }
+    },
+    "h13_44_8": {
+      "archive": "certificates/h13_44_8.p11.gz",
+      "base_groups": {
+        "connected": 4095,
+        "core_order": 868,
+        "count": 489,
+        "min_degree": 280,
+        "peel": 1688,
+        "slot": 930,
+        "target": 1
+      },
+      "bytes": 2012781,
+      "generation_seconds": 0.332141,
+      "generator": {
+        "conflicts": 15123,
+        "deleted": 37060,
+        "derived": 32979,
+        "original": 20894,
+        "rounds": 124,
+        "solver": "3.1.0"
+      },
+      "replay_seconds": 0.063219,
+      "sha256": "0b6c75bd4407ade28dfbfcfe4e4830deb5e44e81738446ecdf48518a822f5d04",
+      "spec_sha256": "763dc3015b220e2ba20597f74e778cd6c4915c550bc1cd4731cab60b5588f603",
+      "trace_bytes": 9457374,
+      "trace_sha256": "d348cda6d18a2e079a363a49ed9df2918fe87f0beb6bcb6e1f72b6c0b00b52aa",
+      "verified": {
+        "base": 8351,
+        "bits": "",
+        "cycles": 6187,
+        "deletions": 37060,
+        "edges": 78,
+        "empty_id": 53873,
+        "hints": 823126,
+        "original": 20894,
+        "paths_one": 6356,
+        "paths_zero": 0,
+        "rup": 32979,
+        "status": "UNSAT",
+        "variables": 647
+      }
+    },
+    "h13_44_9": {
+      "archive": "certificates/h13_44_9.p11.gz",
+      "base_groups": {
+        "connected": 4095,
+        "core_order": 1116,
+        "count": 845,
+        "min_degree": 630,
+        "peel": 1632,
+        "slot": 837,
+        "target": 1
+      },
+      "bytes": 3663014,
+      "generation_seconds": 0.589578,
+      "generator": {
+        "conflicts": 25332,
+        "deleted": 49558,
+        "derived": 44149,
+        "original": 20310,
+        "rounds": 110,
+        "solver": "3.1.0"
+      },
+      "replay_seconds": 0.104658,
+      "sha256": "7af643a3ae86c08fc41e797d81dfefdc6c7c8000745eda01b6a2b352f27f2afd",
+      "spec_sha256": "2c9a9ce659ddf38e30d6a2a1687d3ff062ad9fa4e9329c6d142e428d3aa0e4cf",
+      "trace_bytes": 15861755,
+      "trace_sha256": "3e4c7ec4307a47da07784df9771bf0efaf68ce9f900399e8670571f82f47fabd",
+      "verified": {
+        "base": 9156,
+        "bits": "",
+        "cycles": 5546,
+        "deletions": 49558,
+        "edges": 78,
+        "empty_id": 64459,
+        "hints": 1597910,
+        "original": 20310,
+        "paths_one": 5608,
+        "paths_zero": 0,
+        "rup": 44149,
+        "status": "UNSAT",
+        "variables": 903
+      }
+    },
+    "k14": {
+      "archive": "certificates/k14.p11.gz",
+      "base_groups": {
+        "endpoint": 17,
+        "insert": 58,
+        "start": 8
+      },
+      "bytes": 3343,
+      "generation_seconds": 0.048174,
+      "generator": {
+        "conflicts": 0,
+        "deleted": 110,
+        "derived": 110,
+        "original": 207,
+        "rounds": 10,
+        "solver": "3.1.0"
+      },
+      "replay_seconds": 0.004098,
+      "sha256": "27bf837e63cc87f7edf71f70a1898926d11cd19cadd877740ceace33a2fe95e2",
+      "spec_sha256": "398df32d935af02519d9196f572006464add4c0cb570e198ebbfa84788ad942d",
+      "trace_bytes": 16614,
+      "trace_sha256": "eb0e543d920a2ed91c5e8cc81df359300f5b29df223a97fc90a073b5582d451f",
+      "verified": {
+        "base": 83,
+        "bits": "1111111110000111111110000111111100001111110000111110000111100001110000110000100000000111111",
+        "cycles": 0,
+        "deletions": 110,
+        "edges": 91,
+        "empty_id": 0,
+        "hints": 781,
+        "model": {
+          "colors": [
+            {
+              "c10": null,
+              "components": [
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10,
+                  11,
+                  12,
+                  13
+                ]
+              ],
+              "edges": 40,
+              "p11": null
+            },
+            {
+              "c10": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+              ],
+              "components": [
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9
+                ],
+                [
+                  10,
+                  11,
+                  12,
+                  13
+                ]
+              ],
+              "edges": 51,
+              "p11": null
+            }
+          ],
+          "edges": 91,
+          "vertices": 14
+        },
+        "original": 207,
+        "paths_one": 110,
+        "paths_zero": 14,
+        "rup": 110,
+        "status": "SAT",
+        "variables": 91
+      }
+    },
+    "k15": {
+      "archive": "certificates/k15.p11.gz",
+      "base_groups": {
+        "endpoint": 21,
+        "insert": 71,
+        "start": 8
+      },
+      "bytes": 6047623,
+      "generation_seconds": 5.824572,
+      "generator": {
+        "conflicts": 51355,
+        "deleted": 152820,
+        "derived": 116229,
+        "original": 56574,
+        "rounds": 1959,
+        "solver": "3.1.0"
+      },
+      "replay_seconds": 0.243802,
+      "sha256": "246ebcfd7389fdc3df061462a8f4c9b61a9047d8074975f4ba6b28b27863e9d3",
+      "spec_sha256": "10ac33fbf344886153dcc863d0575772e435b448b9309f12cb1bf8ff3efa50b0",
+      "trace_bytes": 20147389,
+      "trace_sha256": "085ade69850c33914b0c808814d9de1235a708d26aff18d0f959ac30fa29aadb",
+      "verified": {
+        "base": 100,
+        "bits": "",
+        "cycles": 0,
+        "deletions": 152820,
+        "edges": 105,
+        "empty_id": 172803,
+        "hints": 1199021,
+        "original": 56574,
+        "paths_one": 27168,
+        "paths_zero": 29306,
+        "rup": 116229,
+        "status": "UNSAT",
+        "variables": 105
+      }
+    }
+  },
+  "checks_passed": true,
+  "compiler": [
+    "Apple clang version 21.0.0 (clang-2100.5.3.3)",
+    "Target: arm64-apple-darwin27.2.0"
+  ],
+  "coverage": {
+    "H13": "ten RUP refutations with core coverage and encoding in FORMAT.md",
+    "K20": "explicit coloring and exact search",
+    "caps_and_stability": "paper proof in CYCLES.md with finite checks in cycles.py",
+    "formal_status": "no kernel verification of mathematical reductions or implementation",
+    "partition_enumeration": "arithmetic conditional on connected caps",
+    "two_color": "four RUP refutations and four checked colorings with normalization in FORMAT.md",
+    "unverified": [
+      "59-edge optimality",
+      "probe timeouts or heuristic maxima"
+    ]
+  },
+  "cpp_checks": {
+    "comparisons": 1216,
+    "controls": 8,
+    "k20": true,
+    "random": 600,
+    "seed": 110021
+  },
+  "cpp_seconds": 0.23274,
+  "cycle_checks": {
+    "bounds": [
+      {
+        "c8": {
+          "d<=2": 35,
+          "d=3": 32,
+          "d=4": 34
+        },
+        "c9": {
+          "d=1": 38,
+          "d=2": 34,
+          "d=3": 36,
+          "d=4": 35
+        },
+        "cap": 38,
+        "circumference_le_7": 34,
+        "n": 11
+      },
+      {
+        "c8": {
+          "d<=2": 38,
+          "d=3": 35,
+          "d=4": 38
+        },
+        "c9": {
+          "d=1": 39,
+          "d=2": 36,
+          "d=3": 39,
+          "d=4": 39
+        },
+        "cap": 39,
+        "circumference_le_7": 38,
+        "n": 12
+      },
+      {
+        "c8": {
+          "d<=2": 40,
+          "d=3": 38,
+          "d=4": 42
+        },
+        "c9": {
+          "d=1": 40,
+          "d=2": 38,
+          "d=3": 42,
+          "d=4": 43
+        },
+        "cap": 43,
+        "circumference_le_7": 41,
+        "n": 13,
+        "stability": {
+          "c8_alpha_lower": 9,
+          "c9_alpha_lower": 7,
+          "edge_threshold": 42,
+          "required_alpha": 7
+        }
+      },
+      {
+        "c8": {
+          "d<=2": 43,
+          "d=3": 41,
+          "d=4": 46
+        },
+        "c9": {
+          "d=1": 41,
+          "d=2": 40,
+          "d=3": 45,
+          "d=4": 47
+        },
+        "cap": 47,
+        "circumference_le_7": 45,
+        "n": 14
+      },
+      {
+        "c8": {
+          "d<=2": 45,
+          "d=3": 44,
+          "d=4": 50
+        },
+        "c9": {
+          "d=1": 42,
+          "d=2": 42,
+          "d=3": 48,
+          "d=4": 51
+        },
+        "cap": 51,
+        "circumference_le_7": 48,
+        "n": 15
+      },
+      {
+        "c8": {
+          "d<=2": 48,
+          "d=3": 47,
+          "d=4": 54
+        },
+        "c9": {
+          "d=1": 43,
+          "d=2": 44,
+          "d=3": 51,
+          "d=4": 55
+        },
+        "cap": 55,
+        "circumference_le_7": 52,
+        "n": 16
+      },
+      {
+        "c8": {
+          "d<=2": 50,
+          "d=3": 50,
+          "d=4": 58
+        },
+        "c9": {
+          "d=1": 44,
+          "d=2": 46,
+          "d=3": 54,
+          "d=4": 59
+        },
+        "cap": 59,
+        "circumference_le_7": 55,
+        "n": 17
+      },
+      {
+        "c8": {
+          "d<=2": 53,
+          "d=3": 53,
+          "d=4": 62
+        },
+        "c9": {
+          "d=1": 45,
+          "d=2": 48,
+          "d=3": 57,
+          "d=4": 63
+        },
+        "cap": 63,
+        "circumference_le_7": 59,
+        "n": 18
+      },
+      {
+        "c8": {
+          "d<=2": 55,
+          "d=3": 56,
+          "d=4": 66
+        },
+        "c9": {
+          "d=1": 46,
+          "d=2": 50,
+          "d=3": 60,
+          "d=4": 67
+        },
+        "cap": 67,
+        "circumference_le_7": 62,
+        "n": 19
+      },
+      {
+        "c8": {
+          "d<=2": 58,
+          "d=3": 59,
+          "d=4": 70
+        },
+        "c9": {
+          "d=1": 47,
+          "d=2": 52,
+          "d=3": 63,
+          "d=4": 71
+        },
+        "cap": 71,
+        "circumference_le_7": 66,
+        "n": 20,
+        "stability": {
+          "c8_alpha_lower": 16,
+          "c9_alpha_lower": 15,
+          "edge_threshold": 70,
+          "required_alpha": 14
+        }
+      },
+      {
+        "c8": {
+          "d<=2": 60,
+          "d=3": 62,
+          "d=4": 74
+        },
+        "c9": {
+          "d=1": 48,
+          "d=2": 54,
+          "d=3": 66,
+          "d=4": 75
+        },
+        "cap": 75,
+        "circumference_le_7": 69,
+        "n": 21,
+        "stability": {
+          "c8_alpha_lower": 16,
+          "c9_alpha_lower": 16,
+          "edge_threshold": 70,
+          "required_alpha": 15
+        }
+      }
+    ],
+    "c8_isolated_edge_max": 5,
+    "c8_mixed_witnesses": 20,
+    "nonempty_masks": {
+      "3": 3,
+      "4": 6,
+      "5": 10,
+      "6": 17,
+      "7": 28,
+      "8": 46,
+      "9": 75
+    },
+    "proof": "CYCLES.md supplies the structural reductions, induction and closure lemma",
+    "scope": "Connected simple P11-free graphs of order 11 through 21"
+  },
+  "dependency": {
+    "build/libcadical.a": "2bdf254ab5e3523b374ed5f69d6b46c463cbebaa3e6d446e608fead46024b4a1",
+    "src/cadical.hpp": "9dd0e10ad86403ae2d83b86f397e2ce16c5815d7e661c294a6143a0f83397c00",
+    "src/tracer.hpp": "6241af4eb6033b14c89366ba0a6de71362ec577267ea2f3c5e7ed6e4672bf759"
+  },
+  "graph_checks": {
+    "arithmetic": {
+      "conditional_on_connected_caps": true,
+      "g": [
+        0,
+        1,
+        3,
+        6,
+        10,
+        15,
+        21,
+        28,
+        36,
+        45,
+        38,
+        39,
+        43,
+        47,
+        51,
+        55,
+        59,
+        63,
+        67,
+        71,
+        75
+      ],
+      "p11_13": {
+        "by_largest": {
+          "1": {
+            "count": 1,
+            "maximum": 0
+          },
+          "2": {
+            "count": 6,
+            "maximum": 6
+          },
+          "3": {
+            "count": 14,
+            "maximum": 12
+          },
+          "4": {
+            "count": 18,
+            "maximum": 18
+          },
+          "5": {
+            "count": 18,
+            "maximum": 23
+          },
+          "6": {
+            "count": 14,
+            "maximum": 30
+          },
+          "7": {
+            "count": 11,
+            "maximum": 36
+          },
+          "8": {
+            "count": 7,
+            "maximum": 38
+          },
+          "9": {
+            "count": 5,
+            "maximum": 42
+          },
+          "10": {
+            "count": 3,
+            "maximum": 48
+          },
+          "11": {
+            "count": 2,
+            "maximum": 39
+          },
+          "12": {
+            "count": 1,
+            "maximum": 39
+          },
+          "13": {
+            "count": 1,
+            "maximum": 43
+          }
+        },
+        "cutoff": 42,
+        "n": 13,
+        "surviving": 5,
+        "survivors": [
+          {
+            "cap": 43,
+            "hits": [],
+            "parts": [
+              13
+            ]
+          },
+          {
+            "cap": 48,
+            "hits": [
+              10
+            ],
+            "parts": [
+              10,
+              3
+            ]
+          },
+          {
+            "cap": 46,
+            "hits": [
+              10
+            ],
+            "parts": [
+              10,
+              2,
+              1
+            ]
+          },
+          {
+            "cap": 45,
+            "hits": [
+              10
+            ],
+            "parts": [
+              10,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "cap": 42,
+            "hits": [
+              9
+            ],
+            "parts": [
+              9,
+              4
+            ]
+          }
+        ],
+        "total": 101
+      },
+      "p11_21": {
+        "by_largest": {
+          "1": {
+            "count": 1,
+            "maximum": 0
+          },
+          "2": {
+            "count": 10,
+            "maximum": 10
+          },
+          "3": {
+            "count": 37,
+            "maximum": 21
+          },
+          "4": {
+            "count": 72,
+            "maximum": 30
+          },
+          "5": {
+            "count": 101,
+            "maximum": 40
+          },
+          "6": {
+            "count": 110,
+            "maximum": 48
+          },
+          "7": {
+            "count": 105,
+            "maximum": 63
+          },
+          "8": {
+            "count": 89,
+            "maximum": 66
+          },
+          "9": {
+            "count": 73,
+            "maximum": 75
+          },
+          "10": {
+            "count": 55,
+            "maximum": 90
+          },
+          "11": {
+            "count": 42,
+            "maximum": 83
+          },
+          "12": {
+            "count": 30,
+            "maximum": 75
+          },
+          "13": {
+            "count": 22,
+            "maximum": 71
+          },
+          "14": {
+            "count": 15,
+            "maximum": 68
+          },
+          "15": {
+            "count": 11,
+            "maximum": 66
+          },
+          "16": {
+            "count": 7,
+            "maximum": 65
+          },
+          "17": {
+            "count": 5,
+            "maximum": 65
+          },
+          "18": {
+            "count": 3,
+            "maximum": 66
+          },
+          "19": {
+            "count": 2,
+            "maximum": 68
+          },
+          "20": {
+            "count": 1,
+            "maximum": 71
+          },
+          "21": {
+            "count": 1,
+            "maximum": 75
+          }
+        },
+        "cutoff": 70,
+        "n": 21,
+        "surviving": 18,
+        "survivors": [
+          {
+            "cap": 75,
+            "hits": [],
+            "parts": [
+              21
+            ]
+          },
+          {
+            "cap": 71,
+            "hits": [],
+            "parts": [
+              20,
+              1
+            ]
+          },
+          {
+            "cap": 71,
+            "hits": [],
+            "parts": [
+              13,
+              8
+            ]
+          },
+          {
+            "cap": 75,
+            "hits": [
+              9
+            ],
+            "parts": [
+              12,
+              9
+            ]
+          },
+          {
+            "cap": 83,
+            "hits": [
+              10
+            ],
+            "parts": [
+              11,
+              10
+            ]
+          },
+          {
+            "cap": 74,
+            "hits": [
+              9,
+              10
+            ],
+            "parts": [
+              11,
+              9,
+              1
+            ]
+          },
+          {
+            "cap": 90,
+            "hits": [
+              10
+            ],
+            "parts": [
+              10,
+              10,
+              1
+            ]
+          },
+          {
+            "cap": 82,
+            "hits": [
+              9,
+              10
+            ],
+            "parts": [
+              10,
+              9,
+              2
+            ]
+          },
+          {
+            "cap": 81,
+            "hits": [
+              9,
+              10
+            ],
+            "parts": [
+              10,
+              9,
+              1,
+              1
+            ]
+          },
+          {
+            "cap": 76,
+            "hits": [
+              10
+            ],
+            "parts": [
+              10,
+              8,
+              3
+            ]
+          },
+          {
+            "cap": 74,
+            "hits": [
+              9,
+              10
+            ],
+            "parts": [
+              10,
+              8,
+              2,
+              1
+            ]
+          },
+          {
+            "cap": 73,
+            "hits": [
+              9,
+              10
+            ],
+            "parts": [
+              10,
+              8,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "cap": 72,
+            "hits": [
+              10
+            ],
+            "parts": [
+              10,
+              7,
+              4
+            ]
+          },
+          {
+            "cap": 70,
+            "hits": [
+              10
+            ],
+            "parts": [
+              10,
+              6,
+              5
+            ]
+          },
+          {
+            "cap": 75,
+            "hits": [
+              9
+            ],
+            "parts": [
+              9,
+              9,
+              3
+            ]
+          },
+          {
+            "cap": 73,
+            "hits": [
+              9,
+              10
+            ],
+            "parts": [
+              9,
+              9,
+              2,
+              1
+            ]
+          },
+          {
+            "cap": 72,
+            "hits": [
+              9,
+              10
+            ],
+            "parts": [
+              9,
+              9,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "cap": 70,
+            "hits": [
+              9
+            ],
+            "parts": [
+              9,
+              8,
+              4
+            ]
+          }
+        ],
+        "total": 792
+      },
+      "p11_c10_13": {
+        "by_largest": {
+          "1": {
+            "count": 1,
+            "maximum": 0
+          },
+          "2": {
+            "count": 6,
+            "maximum": 6
+          },
+          "3": {
+            "count": 14,
+            "maximum": 12
+          },
+          "4": {
+            "count": 18,
+            "maximum": 18
+          },
+          "5": {
+            "count": 18,
+            "maximum": 23
+          },
+          "6": {
+            "count": 14,
+            "maximum": 30
+          },
+          "7": {
+            "count": 11,
+            "maximum": 36
+          },
+          "8": {
+            "count": 7,
+            "maximum": 38
+          },
+          "9": {
+            "count": 5,
+            "maximum": 42
+          },
+          "10": {
+            "count": 3,
+            "maximum": 40
+          },
+          "11": {
+            "count": 2,
+            "maximum": 39
+          },
+          "12": {
+            "count": 1,
+            "maximum": 39
+          },
+          "13": {
+            "count": 1,
+            "maximum": 43
+          }
+        },
+        "cutoff": 42,
+        "n": 13,
+        "surviving": 2,
+        "survivors": [
+          {
+            "cap": 43,
+            "hits": [],
+            "parts": [
+              13
+            ]
+          },
+          {
+            "cap": 42,
+            "hits": [
+              9
+            ],
+            "parts": [
+              9,
+              4
+            ]
+          }
+        ],
+        "total": 101
+      },
+      "p11_c10_21": {
+        "by_largest": {
+          "1": {
+            "count": 1,
+            "maximum": 0
+          },
+          "2": {
+            "count": 10,
+            "maximum": 10
+          },
+          "3": {
+            "count": 37,
+            "maximum": 21
+          },
+          "4": {
+            "count": 72,
+            "maximum": 30
+          },
+          "5": {
+            "count": 101,
+            "maximum": 40
+          },
+          "6": {
+            "count": 110,
+            "maximum": 48
+          },
+          "7": {
+            "count": 105,
+            "maximum": 63
+          },
+          "8": {
+            "count": 89,
+            "maximum": 66
+          },
+          "9": {
+            "count": 73,
+            "maximum": 75
+          },
+          "10": {
+            "count": 55,
+            "maximum": 74
+          },
+          "11": {
+            "count": 42,
+            "maximum": 75
+          },
+          "12": {
+            "count": 30,
+            "maximum": 75
+          },
+          "13": {
+            "count": 22,
+            "maximum": 71
+          },
+          "14": {
+            "count": 15,
+            "maximum": 68
+          },
+          "15": {
+            "count": 11,
+            "maximum": 66
+          },
+          "16": {
+            "count": 7,
+            "maximum": 65
+          },
+          "17": {
+            "count": 5,
+            "maximum": 65
+          },
+          "18": {
+            "count": 3,
+            "maximum": 66
+          },
+          "19": {
+            "count": 2,
+            "maximum": 68
+          },
+          "20": {
+            "count": 1,
+            "maximum": 71
+          },
+          "21": {
+            "count": 1,
+            "maximum": 75
+          }
+        },
+        "cutoff": 70,
+        "n": 21,
+        "surviving": 13,
+        "survivors": [
+          {
+            "cap": 75,
+            "hits": [],
+            "parts": [
+              21
+            ]
+          },
+          {
+            "cap": 71,
+            "hits": [],
+            "parts": [
+              20,
+              1
+            ]
+          },
+          {
+            "cap": 71,
+            "hits": [],
+            "parts": [
+              13,
+              8
+            ]
+          },
+          {
+            "cap": 75,
+            "hits": [
+              9
+            ],
+            "parts": [
+              12,
+              9
+            ]
+          },
+          {
+            "cap": 75,
+            "hits": [
+              10
+            ],
+            "parts": [
+              11,
+              10
+            ]
+          },
+          {
+            "cap": 74,
+            "hits": [
+              9,
+              10
+            ],
+            "parts": [
+              11,
+              9,
+              1
+            ]
+          },
+          {
+            "cap": 74,
+            "hits": [
+              10
+            ],
+            "parts": [
+              10,
+              10,
+              1
+            ]
+          },
+          {
+            "cap": 74,
+            "hits": [
+              9,
+              10
+            ],
+            "parts": [
+              10,
+              9,
+              2
+            ]
+          },
+          {
+            "cap": 73,
+            "hits": [
+              9,
+              10
+            ],
+            "parts": [
+              10,
+              9,
+              1,
+              1
+            ]
+          },
+          {
+            "cap": 75,
+            "hits": [
+              9
+            ],
+            "parts": [
+              9,
+              9,
+              3
+            ]
+          },
+          {
+            "cap": 73,
+            "hits": [
+              9,
+              10
+            ],
+            "parts": [
+              9,
+              9,
+              2,
+              1
+            ]
+          },
+          {
+            "cap": 72,
+            "hits": [
+              9,
+              10
+            ],
+            "parts": [
+              9,
+              9,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "cap": 70,
+            "hits": [
+              9
+            ],
+            "parts": [
+              9,
+              8,
+              4
+            ]
+          }
+        ],
+        "total": 792
+      }
+    },
+    "cross_tests": {
+      "comparisons": {
+        "cycle": 513,
+        "path": 801
+      },
+      "controls": 9,
+      "random_graphs": 144,
+      "seed": 211110
+    },
+    "k20": {
+      "colors": [
+        {
+          "c10": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "components": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            [
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          ],
+          "edges": 90,
+          "p11": null
+        },
+        {
+          "c10": [
+            0,
+            10,
+            1,
+            11,
+            2,
+            12,
+            3,
+            13,
+            4,
+            14
+          ],
+          "components": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            [
+              5,
+              6,
+              7,
+              8,
+              9,
+              15,
+              16,
+              17,
+              18,
+              19
+            ]
+          ],
+          "edges": 50,
+          "p11": null
+        },
+        {
+          "c10": [
+            0,
+            15,
+            1,
+            16,
+            2,
+            17,
+            3,
+            18,
+            4,
+            19
+          ],
+          "components": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ]
+          ],
+          "edges": 50,
+          "p11": null
+        }
+      ],
+      "edges": 190,
+      "vertices": 20
+    },
+    "seconds": {
+      "arithmetic": 0.004123,
+      "cross_tests": 0.582547,
+      "k20": 0.014775,
+      "witnesses": 0.682924
+    },
+    "witnesses": [
+      {
+        "c10": null,
+        "construction": "clique",
+        "edges": 0,
+        "s": 1
+      },
+      {
+        "c10": null,
+        "construction": "clique",
+        "edges": 1,
+        "s": 2
+      },
+      {
+        "c10": null,
+        "construction": "clique",
+        "edges": 3,
+        "s": 3
+      },
+      {
+        "c10": null,
+        "construction": "clique",
+        "edges": 6,
+        "s": 4
+      },
+      {
+        "c10": null,
+        "construction": "clique",
+        "edges": 10,
+        "s": 5
+      },
+      {
+        "c10": null,
+        "construction": "clique",
+        "edges": 15,
+        "s": 6
+      },
+      {
+        "c10": null,
+        "construction": "clique",
+        "edges": 21,
+        "s": 7
+      },
+      {
+        "c10": null,
+        "construction": "clique",
+        "edges": 28,
+        "s": 8
+      },
+      {
+        "c10": null,
+        "construction": "clique",
+        "edges": 36,
+        "s": 9
+      },
+      {
+        "c10": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "construction": "clique",
+        "edges": 45,
+        "s": 10
+      },
+      {
+        "c10": null,
+        "construction": "K9+leaves",
+        "edges": 37,
+        "s": 10
+      },
+      {
+        "c10": null,
+        "construction": "K4 join",
+        "edges": 31,
+        "s": 10
+      },
+      {
+        "c10": null,
+        "construction": "K9+leaves",
+        "edges": 38,
+        "s": 11
+      },
+      {
+        "c10": null,
+        "construction": "K4 join",
+        "edges": 35,
+        "s": 11
+      },
+      {
+        "c10": null,
+        "construction": "K9+leaves",
+        "edges": 39,
+        "s": 12
+      },
+      {
+        "c10": null,
+        "construction": "K4 join",
+        "edges": 39,
+        "s": 12
+      },
+      {
+        "c10": null,
+        "construction": "K9+leaves",
+        "edges": 40,
+        "s": 13
+      },
+      {
+        "c10": null,
+        "construction": "K4 join",
+        "edges": 43,
+        "s": 13
+      },
+      {
+        "c10": null,
+        "construction": "K9+leaves",
+        "edges": 41,
+        "s": 14
+      },
+      {
+        "c10": null,
+        "construction": "K4 join",
+        "edges": 47,
+        "s": 14
+      },
+      {
+        "c10": null,
+        "construction": "K9+leaves",
+        "edges": 42,
+        "s": 15
+      },
+      {
+        "c10": null,
+        "construction": "K4 join",
+        "edges": 51,
+        "s": 15
+      },
+      {
+        "c10": null,
+        "construction": "K9+leaves",
+        "edges": 43,
+        "s": 16
+      },
+      {
+        "c10": null,
+        "construction": "K4 join",
+        "edges": 55,
+        "s": 16
+      },
+      {
+        "c10": null,
+        "construction": "K9+leaves",
+        "edges": 44,
+        "s": 17
+      },
+      {
+        "c10": null,
+        "construction": "K4 join",
+        "edges": 59,
+        "s": 17
+      },
+      {
+        "c10": null,
+        "construction": "K9+leaves",
+        "edges": 45,
+        "s": 18
+      },
+      {
+        "c10": null,
+        "construction": "K4 join",
+        "edges": 63,
+        "s": 18
+      },
+      {
+        "c10": null,
+        "construction": "K9+leaves",
+        "edges": 46,
+        "s": 19
+      },
+      {
+        "c10": null,
+        "construction": "K4 join",
+        "edges": 67,
+        "s": 19
+      },
+      {
+        "c10": null,
+        "construction": "K9+leaves",
+        "edges": 47,
+        "s": 20
+      },
+      {
+        "c10": null,
+        "construction": "K4 join",
+        "edges": 71,
+        "s": 20
+      },
+      {
+        "c10": null,
+        "construction": "K9+leaves",
+        "edges": 48,
+        "s": 21
+      },
+      {
+        "c10": null,
+        "construction": "K4 join",
+        "edges": 75,
+        "s": 21
+      }
+    ]
+  },
+  "mode": "generate",
+  "python": "3.14.3",
+  "reduction": {
+    "conditional_on_paper_reductions": true,
+    "endpoint_mask_pairs": 349520,
+    "routes": [
+      {
+        "host": "k15",
+        "parts": [
+          21
+        ],
+        "using": "order 21, at least 70 edges, alpha at least 16"
+      },
+      {
+        "host": "k15",
+        "parts": [
+          20,
+          1
+        ],
+        "using": "order 20, at least 70 edges, alpha at least 15"
+      },
+      {
+        "host": "b8_13_7",
+        "parts": [
+          13,
+          8
+        ],
+        "using": "order 13, at least 42 edges, alpha at least 7"
+      },
+      {
+        "host": "b9_12",
+        "parts": [
+          12,
+          9
+        ],
+        "using": "component union of size 9"
+      },
+      {
+        "host": "b10_11",
+        "parts": [
+          11,
+          10
+        ],
+        "using": "component union of size 10"
+      },
+      {
+        "host": "b9_12",
+        "parts": [
+          11,
+          9,
+          1
+        ],
+        "using": "component union of size 9"
+      },
+      {
+        "host": "b10_11",
+        "parts": [
+          10,
+          10,
+          1
+        ],
+        "using": "component union of size 10"
+      },
+      {
+        "host": "b9_12",
+        "parts": [
+          10,
+          9,
+          2
+        ],
+        "using": "component union of size 9"
+      },
+      {
+        "host": "b9_12",
+        "parts": [
+          10,
+          9,
+          1,
+          1
+        ],
+        "using": "component union of size 9"
+      },
+      {
+        "host": "b10_11",
+        "parts": [
+          10,
+          8,
+          3
+        ],
+        "using": "component union of size 10"
+      },
+      {
+        "host": "b9_12",
+        "parts": [
+          10,
+          8,
+          2,
+          1
+        ],
+        "using": "component union of size 9"
+      },
+      {
+        "host": "b9_12",
+        "parts": [
+          10,
+          8,
+          1,
+          1,
+          1
+        ],
+        "using": "component union of size 9"
+      },
+      {
+        "host": "b10_11",
+        "parts": [
+          10,
+          7,
+          4
+        ],
+        "using": "component union of size 10"
+      },
+      {
+        "host": "b10_11",
+        "parts": [
+          10,
+          6,
+          5
+        ],
+        "using": "component union of size 10"
+      },
+      {
+        "host": "b9_12",
+        "parts": [
+          9,
+          9,
+          3
+        ],
+        "using": "component union of size 9"
+      },
+      {
+        "host": "b9_12",
+        "parts": [
+          9,
+          9,
+          2,
+          1
+        ],
+        "using": "component union of size 9"
+      },
+      {
+        "host": "b9_12",
+        "parts": [
+          9,
+          9,
+          1,
+          1,
+          1
+        ],
+        "using": "component union of size 9"
+      },
+      {
+        "host": "b9_12",
+        "parts": [
+          9,
+          8,
+          4
+        ],
+        "using": "component union of size 9"
+      }
+    ]
+  },
+  "rejected": {
+    "assumption": "reject at line 7187: unknown operation or missing base",
+    "bad_deletion": "reject at line 7187: wrong deletion",
+    "bad_model": "reject at line 429: model violates original",
+    "bad_symmetry": "reject at line 2: base mismatch",
+    "branch": "reject at line 85: branching cut",
+    "changed_core_input": "reject at line 2: base mismatch",
+    "cycle_as_path": "reject at line 9309: wrong pattern",
+    "cycle_on_two_color": "reject at line 85: cycle cut outside H13",
+    "delete_empty": "reject at line 7188: bad id or event after contradiction",
+    "disconnected_cycle": "reject at line 9309: disconnected cut",
+    "disconnected_path": "reject at line 85: disconnected cut",
+    "duplicate_id": "reject at line 7187: nonconsecutive clause id",
+    "edge_range": "reject at line 85: invalid or repeated variable",
+    "extra_hint": "reject at line 7187: hint after conflict",
+    "future_id": "reject at line 7187: inactive or unknown id",
+    "missing_empty": "reject at line 7187: bad UNSAT",
+    "missing_footer": "reject at line 7188: missing evidence",
+    "mono_b10_10": "P11 found",
+    "mono_b8_13": "P11 found",
+    "mono_b8_13_6": "P11 found",
+    "mono_k14": "P11 found",
+    "nine_edges": "reject at line 85: cut length",
+    "no_conflict": "reject at line 7187: missing RUP conflict",
+    "nonunit": "reject at line 7187: nonunit antecedent",
+    "polarity": "reject at line 85: cut polarity/host",
+    "rat": "reject at line 7187: inactive or unknown id",
+    "repeated_deletion": "reject at line 7188: inactive or unknown id",
+    "repeated_edge": "reject at line 85: invalid or repeated variable",
+    "satisfied_hint": "reject at line 7187: satisfied antecedent",
+    "stale_hint": "reject at line 7188: inactive or unknown id",
+    "trailing_event": "reject at line 7190: framing",
+    "truncated": "reject at line 7189: framing",
+    "unrecognized": "reject at line 7187: unknown operation or missing base",
+    "wrong_conclusion": "reject at line 7189: bad UNSAT",
+    "wrong_cycle_sign": "reject at line 9309: cut polarity/host",
+    "wrong_host": "reject at line 1: wrong certificate"
+  },
+  "search_seed": 110021,
+  "seconds": 57.080198,
+  "solver_seed": 11,
+  "sources": {
+    "audit.py": "2614e651d82905a84d08da63805d34b13994f07c20a62e7e04b45db7ede8784e",
+    "build.sh": "948dd7a74f18315db0e6caaaf843a33ab8be642a840aecdd52af691341a92be4",
+    "cycles.py": "e052bef23058283212971f635c2792a11d187204f4edca50ce5e4daa7f7d7e41",
+    "formula.py": "349cc29d5c0544f07113f6f315d9413d56bb5e64b927c5267bf24ebab859caed",
+    "generate.cpp": "36312b490c7f45600566e06091579886cad25e257a216165a4edd3c755b1cc90",
+    "graphs.py": "6b35efeff0f7be2576657b5d491d88662dd7949fbe74462e9ec6df62ddf28b30",
+    "replay.cpp": "36fd3b8a8bb900052af7efc378047c903106a3bb77d0fbb7de2ce46aa712dd37",
+    "replay.sh": "1461fe1471d3db0a63f8dd2b537cd423936c4e251c9f0a9be4eeacc8aa63d71b",
+    "run.sh": "bec149023a6156a9a9ff91cba87992f0146fe8233dce296eb27b2a4b60b3fff0",
+    "search.hpp": "6fa0b820b7e5b06215abe79a515855cb7ec7d21f583d70ddfd2f97f424bbc406",
+    "self.cpp": "69a19108bbbbd81a4e49e451825b1c95e9b3c69e1aad93c45918c7dd09e60baa",
+    "verify_p11.py": "625e3020ad0b06eb6a9161b703df5c334001a0aa90844617bea23909fab28879"
+  },
+  "timeout_seconds_per_subprocess": 180,
+  "totals": {
+    "base": 90770,
+    "cycles": 83925,
+    "deletions": 1361392,
+    "hints": 28132153,
+    "original": 693539,
+    "paths_one": 300593,
+    "paths_zero": 218251,
+    "rup": 1294773
+  }
+}

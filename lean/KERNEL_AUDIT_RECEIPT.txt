@@ -1,0 +1,17 @@
+R3P11Main.r3_p11_lower_bound_20 : 20 < SimpleGraph.multicolourRamsey (SimpleGraph.pathGraph 11) 3
+'R3P11Main.r3_p11_lower_bound_20' depends on axioms: [propext, Classical.choice, Quot.sound]
+R3P11Main.r3_p11_upper_bound_21 : SimpleGraph.multicolourRamsey (SimpleGraph.pathGraph 11) 3 ≤ 21
+'R3P11Main.r3_p11_upper_bound_21' depends on axioms: [propext, Classical.choice, Quot.sound]
+R3P11Main.r3_p11_eq_21 : SimpleGraph.multicolourRamsey (SimpleGraph.pathGraph 11) 3 = 21
+'R3P11Main.r3_p11_eq_21' depends on axioms: [propext, Classical.choice, Quot.sound]
+referee_raw_r3_p11_upper_bound (c : Fin 21 → Fin 21 → Fin 3) :
+  (∀ (x y : Fin 21), c x y = c y x) →
+    ∃ (k : Fin 3) (f : Fin 11 → Fin 21),
+      Function.Injective f ∧ ∀ (i : Fin 10), c (f (Fin.castSucc i)) (f (Fin.succ i)) = k
+'referee_raw_r3_p11_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+referee_raw_r3_p11_lower_bound :
+  ∃ (c : Fin 20 → Fin 20 → Fin 3),
+    (∀ (x y : Fin 20), c x y = c y x) ∧
+      ¬∃ (k : Fin 3) (f : Fin 11 → Fin 20),
+          Function.Injective f ∧ ∀ (i : Fin 10), c (f (Fin.castSucc i)) (f (Fin.succ i)) = k
+'referee_raw_r3_p11_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
