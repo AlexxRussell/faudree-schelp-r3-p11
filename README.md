@@ -2,7 +2,7 @@
 
 Alexander J. D. Russell · [ORCID 0009-0005-1759-4460](https://orcid.org/0009-0005-1759-4460) · Version 1.0.0 ([Zenodo DOI 10.5281/zenodo.25296294](https://doi.org/10.5281/zenodo.25296294))
 
-[Read the paper](paper/r3-p11.pdf) · [LaTeX source](paper/r3-p11.tex) · [Citation metadata](ZENODO_METADATA.json) · [Palomar metadata](formalization.yaml)
+[Read the paper](paper/r3-p11.pdf) · [LaTeX source](paper/r3-p11.tex) · [Palomar metadata](formalization.yaml)
 
 > **Palomar branch (`palomar`):** This branch ports the archived Lean 4.33.1 formalization (preserved immutably at tag [`v1.0.0`](https://github.com/AlexxRussell/faudree-schelp-r3-p11/releases/tag/v1.0.0) and Zenodo [`10.5281/zenodo.25296294`](https://doi.org/10.5281/zenodo.25296294)) to Lean `4.37.0` with `module` headers, `R3P11Challenge.lean`, `R3P11Solution.lean`, `comparator.json`, and `formalization.yaml` for independent verification on the Palomar Registry. Run `lake build R3P11 R3P11Challenge R3P11Solution` to build directly.
 
@@ -50,4 +50,4 @@ tectonic --untrusted -r 2 paper/r3-p11.tex
 
 ## Licence
 
-© 2026 Alexander J. D. Russell. The manuscript and explanatory text are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The original code and verification files are released under the [MIT License](LICENSE-CODE.txt). External libraries retain their own licences.
+© 2026 Alexander J. D. Russell. All original files in this repository snapshot (including the Lean 4 formalization, verification scripts, manuscript files in `paper/`, and explanatory text) are released under the [MIT License](LICENSE), which permits redistribution and archiving of the full snapshot. (The separately archived immutable `v1.0.0` deposit on Zenodo also makes the manuscript available under CC BY 4.0.) External dependencies retain their own licences.

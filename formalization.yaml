@@ -29,7 +29,7 @@ sources:
     type: "paper"
     location: "https://zenodo.org/records/25296294"
     relationship: "formalizes"
-    note: "Co-released manuscript and formalization package (v1.0.0); this Palomar branch ports the archived Lean 4.33.1 proof verbatim to Lean 4.37.0 with module headers."
+    note: "Co-released manuscript and formalization package (v1.0.0 on Zenodo under CC BY 4.0 for text and MIT for code); this Palomar branch ports the archived Lean 4.33.1 proof verbatim to Lean 4.37.0 with module headers and releases the entire submitted repository snapshot (including the manuscript files in paper/ and explanatory text) under the repository MIT licence."
     license: "CC-BY-4.0"
     author_endorsement: "participated"
   - title: "Path Ramsey numbers in multicolorings"
