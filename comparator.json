@@ -1,0 +1,19 @@
+{
+  "challenge_module": "R3P11Challenge",
+  "solution_module": "R3P11Solution",
+  "theorem_names": [
+    "R3P11.ramsey_eq_21",
+    "R3P11.raw_upper_bound_21",
+    "R3P11.raw_lower_bound_20"
+  ],
+  "definition_names": [
+    "R3P11.IsEdgeColouring",
+    "R3P11.multicolourRamsey"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

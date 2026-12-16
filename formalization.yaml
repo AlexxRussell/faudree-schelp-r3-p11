@@ -1,0 +1,125 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The three-colour Ramsey number of the eleven-vertex path"
+  description: >-
+    Formal proof in Lean 4 that the three-colour Ramsey number of the eleven-vertex simple path
+    satisfies R_3(P_11) = 21, resolving the eleven-vertex case of the Faudree-Schelp three-colour
+    path Ramsey conjecture. The proof establishes both the twenty-vertex lower-bound colouring and
+    the twenty-one-vertex upper bound entirely inside Lean without any SAT solver or external
+    certificate dependency, via component analysis and elementary two-colour host lemmas for K_15,
+    K_{10,11}, K_{9,12}, and K_{8,13} union K_7. Both the multicolourRamsey equality and
+    definition-free statements on symmetric colourings of Fin 21 and Fin 20 are verified.
+  authors:
+    - "Alexander J. D. Russell"
+  license: "MIT"
+  responsible_maintainers:
+    - "Alexander J. D. Russell"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C55", "05D10", "05C38"]
+
+sources:
+  - title: "The three-colour Ramsey number of the eleven-vertex path"
+    authors:
+      - "Alexander J. D. Russell"
+    id: "https://doi.org/10.5281/zenodo.25296294"
+    type: "paper"
+    location: "https://zenodo.org/records/25296294"
+    relationship: "formalizes"
+    note: "Co-released manuscript and formalization package (v1.0.0); this Palomar branch ports the archived Lean 4.33.1 proof verbatim to Lean 4.37.0 with module headers."
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+  - title: "Path Ramsey numbers in multicolorings"
+    authors:
+      - "R. J. Faudree"
+      - "R. H. Schelp"
+    id: "https://doi.org/10.1016/0095-8956(75)90080-5"
+    type: "paper"
+    relationship: "background"
+    note: "Conjectured R_3(P_n) = 2n - 2 + (n mod 2) for all n >= 1."
+  - title: "Three-color Ramsey numbers for paths"
+    authors:
+      - "A. Gyarfas"
+      - "M. Ruszinko"
+      - "G. N. Sarkozy"
+      - "E. Szemeredi"
+    id: "https://doi.org/10.1007/s00493-007-0047-0"
+    type: "paper"
+    relationship: "background"
+    note: "Proved the Faudree-Schelp formula asymptotically for sufficiently large n."
+  - title: "The three-color Ramsey number of the ten-vertex path"
+    authors:
+      - "Zehui Shao"
+      - "Enqiang Zhu"
+      - "Jin Xu"
+      - "Saeed Kosari"
+    id: "https://doi.org/10.5281/zenodo.24520706"
+    type: "paper"
+    relationship: "background"
+    note: "Established the adjacent even case R_3(P_10) = 18; our proof for P_11 is independent."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Complete formal proof of R_3(P_11) = 21 (both lower bound on K_20 and upper bound on K_21),
+    expressed both via R3P11.multicolourRamsey (SimpleGraph.pathGraph 11) 3 = 21 and via
+    definition-free symmetric colouring statements on Fin 21 and Fin 20. Supplementary online-RUP
+    certificates in verifier/ are independent cross-checks not imported by the Lean proof.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["OpenAI GPT-6.3-Astra", "Anthropic Claude", "Google Gemini 4 Neon"]
+      framework: "Multi-agent proof search, adversarial auditing, and Lean 4 formalization workflow"
+      tool_setup: "Human-directed strategy, verification pipeline, and Lean 4 kernel checking"
+      cost:
+        wall_time: "Approximately 1 day including paper drafting and blind adversarial review"
+        spend_usd: "subscription-based"
+        hardware: "Local workstation (Apple Silicon Mac)"
+      prompting_notes: "Iterative decomposition into component bounds and elementary two-colour host lemmas so that no SAT certificate is needed inside Lean."
+  spend_usd: "subscription-based"
+  notes: >-
+    The author directed problem formulation, proof strategy, literature checks, and verification.
+    Large language models assisted with proof search, case analysis, drafting, adversarial review,
+    and Lean 4 formalization. Every theorem in R3P11Solution is independently verified by the Lean
+    kernel using only propext, Classical.choice, and Quot.sound.
+
+fidelity:
+  divergences: "None known. Both the multicolourRamsey formulation and the raw Fin 21 / Fin 20 symmetric-colouring statements match the manuscript theorems exactly."
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Alexander J. D. Russell"
+  notes: >-
+    Independent clean-room stock Lean 4.33.1 verification (zero prior .olean files, 49 seconds,
+    zero warnings) plus blind adversarial manuscript audit prior to Zenodo v1.0.0 release, followed
+    by Lean 4.37.0 module-system port and full Palomar mechanical preflight.
+
+alignment:
+  namespace: "R3P11"
+  statements:
+    - source: "Main Theorem (R_3(P_11) = 21)"
+      lean: "R3P11.ramsey_eq_21"
+      module: "R3P11Solution"
+      status: "proved"
+      note: "Exact equality using R3P11.multicolourRamsey and Mathlib SimpleGraph.pathGraph 11."
+    - source: "Upper bound on K_21"
+      lean: "R3P11.raw_upper_bound_21"
+      module: "R3P11Solution"
+      status: "proved"
+      note: "Definition-free statement on symmetric colourings c : Fin 21 -> Fin 21 -> Fin 3."
+    - source: "Lower bound on K_20"
+      lean: "R3P11.raw_lower_bound_20"
+      module: "R3P11Solution"
+      status: "proved"
+      note: "Explicit witness colouring of K_20 with no monochromatic eleven-vertex simple path."
+
+acknowledgements: "Lean 4, Mathlib, and the Palomar verification toolchain."

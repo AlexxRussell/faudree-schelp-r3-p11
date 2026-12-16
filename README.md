@@ -1,8 +1,10 @@
 # The three-colour Ramsey number of the eleven-vertex path
 
-Alexander J. D. Russell · [ORCID 0009-0005-1759-4460](https://orcid.org/0009-0005-1759-4460) · Version 1.0.0
+Alexander J. D. Russell · [ORCID 0009-0005-1759-4460](https://orcid.org/0009-0005-1759-4460) · Version 1.0.0 ([Zenodo DOI 10.5281/zenodo.25296294](https://doi.org/10.5281/zenodo.25296294))
 
-[Read the paper](paper/r3-p11.pdf) · [LaTeX source](paper/r3-p11.tex) · [Citation metadata](ZENODO_METADATA.json)
+[Read the paper](paper/r3-p11.pdf) · [LaTeX source](paper/r3-p11.tex) · [Citation metadata](ZENODO_METADATA.json) · [Palomar metadata](formalization.yaml)
+
+> **Palomar branch (`palomar`):** This branch ports the archived Lean 4.33.1 formalization (preserved immutably at tag [`v1.0.0`](https://github.com/AlexxRussell/faudree-schelp-r3-p11/releases/tag/v1.0.0) and Zenodo [`10.5281/zenodo.25296294`](https://doi.org/10.5281/zenodo.25296294)) to Lean `4.37.0` with `module` headers, `R3P11Challenge.lean`, `R3P11Solution.lean`, `comparator.json`, and `formalization.yaml` for independent verification on the Palomar Registry. Run `lake build R3P11 R3P11Challenge R3P11Solution` to build directly.
 
 We prove R₃(P₁₁) = 21, where P₁₁ is a simple path on eleven vertices. A colouring of K₂₀ gives the lower bound. In a colouring of K₂₁, a colour class has at least 70 edges. Analysing its connected components forces one of four graphs in its complement, each of which contains a monochromatic eleven-vertex path under every two-colouring. The release includes a separate Lean proof without a SAT dependency and independently replayable certificates for supplementary finite checks.
 
